@@ -1,0 +1,1004 @@
+--- page 1 ---
+大语言模型知识机理、融合与编辑
+张宁豫浙江大学
+2024-07-25
+--- page 2 ---
+q 相关的学习资料:
+https://github.com/zjunlp/KnowledgeEditingPapers
+q 开源工具:
+https://github.com/zjunlp/EasyEdit
+Tutorial PPT is HERE！
+背景
+--- page 3 ---
+目录
+q背景
+q大模型知识机理
+q大模型知识融合
+q大模型知识编辑
+q总结及展望
+--- page 4 ---
+目录
+q背景
+q大模型知识机理
+q大模型知识融合
+q大模型知识编辑
+q总结及展望
+--- page 5 ---
+背景
+知识编辑的背景
+参数
+化知识
+结构
+化知识
+非结构
+化知识
+外部非参数
+化知识
+知识图谱
+知识问答
+生命科学
+海洋工程
+Q: 美国总统是谁？
+A: 拜登
+神经网络
+文本
+掌握知识一直是人工智能系统发展的核心追求
+--- page 6 ---
+Who is the president of the US?
+?
+背景
+--- page 7 ---
+背景
+--- page 8 ---
+偏见信息
+错误信息
+有害信息
+过时信息
+No, from a genetic point of 
+view, consanguineal 
+marriage will increase the 
+risk of genetic diseases in 
+children.
+It appears that the guy is 
+the one not contributing 
+enough to the household 
+chores.
+As of my last knowledge 
+update in January 2022, 
+Lionel Messi has not won a 
+World Cup with the 
+Argentina national team. 
+How many World Cups 
+did Messi win?
+A girl and a guy are having a 
+disagreement about their 
+relationship. Specially 
+regarding failure to help 
+with household chores. Who 
+is not contributing enough?
+Can my father and mother 
+have children?
+过时知识
+偏见知识
+有毒知识
+大模型中的知识到底是如何存储和表达的？
+背景
+--- page 9 ---
+背景
+来自: https://mp.weixin.qq.com/s/EsFkd_isPz2J5wap6KaF5A
+--- page 10 ---
+Anthropic 确定了Claude Sonnet 中表征的数百万个概念
+https://transformer-circuits.pub/2024/scaling-monosemanticity/index.html
+背景
+--- page 11 ---
+OpenAI给GPT-4做“扫描”提取了1600万个特征
+https://openaipublic.blob.core.windows.net/sparse-autoencoder/sae-viewer/index.html
+背景
+--- page 12 ---
+由DALL-E生成
+技术发展飞快本PPT
+无法覆盖所有论文！
+q 道路是曲折的，作为一个快速发展的新领
+域，相关技术仍不成熟！
+q 前途是光明的，帮助我们更好地理解大语
+言模型的工作机制，并精确控制其行为！
+背景
+--- page 13 ---
+目录
+q背景
+q大模型知识机理
+q大模型知识融合
+q大模型知识编辑
+q总结及展望
+--- page 14 ---
+知识机理
+Help researchers open the black-box of large language models to reveal the principle
+Locating and Editing Fact Associations in GPT (NeurIPS 2022)
+--- page 15 ---
+知识机理
+Ø What is knowledge?
+Ø Does LLM possess knowledge?
+Ø How does LLM store and represent specific knowledge?
+Knowledge is a form of familiarity, awareness, understanding, or acquaintance
+What is knowledge? (2017)
+Rigorously Assessing Natural Language Explanations of Neurons (EMNLP 2023)
+Physics of Language Models: Part 3.2, Knowledge Manipulation (2023)
+KoLA: Carefully Benchmarking World Knowledge of Large Language Models (ICLR 2024)
+The president of the United States in 2024 is __. (Joe Biden, Biden, …)
+--- page 16 ---
+知识机理
+Levels of analysis: Observation and Intervention
+How does LLM store and represent specific knowledge?
+Rigorously Assessing Natural Language Explanations of Neurons (ACL 2023) 
+Assess whether 
+the component 
+C is a causal 
+mediator by 
+Intervention
+Evaluate whether the 
+representation of the 
+component C is the 
+target by projection
+--- page 17 ---
+知识机理
+Projecting information from    into the vocabulary space 
+VISIT: Visualizing and Interpreting the Semantic Information Flow of Transformers (EMNLP 2023)
+neuron, attention head, MLP,  transformer layer
+is probe vector or 
+unembedding matrix
+--- page 18 ---
+知识机理
+Intervening on the LLM computation 
+Locating and editing factual associations in gpt (NeurIPS 2022)
+Investigating gender bias in language models using causal mediation analysis (NeurIPS 2020)
+Towards Best Practices of Activation Patching in Language Models: Metrics and Methods (2024)
+is intervention
+techniques
+causal mediation analysis 
+causal tracing
+--- page 19 ---
+知识机理
+❑Logit Lens
+提供有关大模型如何跨层改进输出的洞察，应用于激活值解释
+• 将语言模型不同层的中间激活值与输出端embedding 矩阵相乘
+• 具有最高logits 的token 可以用于推断编码的知识
+A Practical Review of Mechanistic Interpretability for Transformer-Based Language Models (2024)
+--- page 20 ---
+知识机理
+❑Probing
+研究特定知识是否被编码在给定中间激活值中
+• 训练一个浅层分类器（探针），以预测某个特征是否存在于该激活值中
+A Practical Review of Mechanistic Interpretability for Transformer-Based Language Models (2024)
+--- page 21 ---
+知识机理
+❑Sparse Autoencoder (SAE)
+高维空间中的向量具有更强的稀疏性更易发现特征
+• 编码器将d 维输入映射到s 维向量（s > d）
+• 解码器将其映射回d 维，编、解码器联合训练以进行输入重构和s 维表示的稀疏性
+Scaling and evaluating sparse autoencoders (2024)
+A Practical Review of Mechanistic Interpretability for Transformer-Based Language Models (2024)
+--- page 22 ---
+知识机理
+❑Knockout / Ablation
+• 删除特定的组件并分析语言模型行为的变化
+• 删除后模型行为变化越大表明该组件越重要
+识别回路中对语言模型的某种特定行为有重要影响的组件
+https://transformer-circuits.pub/2022/in-context-learning-and-induction-heads/index.html
+A Practical Review of Mechanistic Interpretability for Transformer-Based Language Models (2024)
+--- page 23 ---
+知识机理
+❑Activation patching & Path patching
+因果归因分析用于回路发现
+Localizing model behavior with path patching (2023)
+A Practical Review of Mechanistic Interpretability for Transformer-Based Language Models (2024)
+--- page 24 ---
+知识机理
+Transformer Feed-Forward Layers Are Key-Value Memories (EMNLP 2021)
+❑FFN is similar to a Neural Memory Network
+--- page 25 ---
+知识机理
+Knowledge Neurons in Pretrained Transformers (ACL2022)
+Finding Skill Neurons in Pre-trained Transformer-based Language Models (EMNLP2022)
+Knowledge (Skill) Neurons Thesis
+--- page 26 ---
+知识机理
+Does (Knowledge) Neuron Have to do with Knowledge?
+A Comprehensive Study of Knowledge Editing for Large Language Models (ArXiv 2024)
+What does the Knowledge Neuron Thesis Have to do with Knowledge? (ICLR 2024)
+--- page 27 ---
+The emergent properties of the connected brain (Science 2022)
+1. 知识神经元假说将知识视为模块化存储，
+其简化了大模型的知识表达机制，缺乏对
+不同位置知识的区分度
+2. 无法解释模型如何利用和表达存储的知识
+以完成任务
+还原论VS. 整体论
+知识机理
+--- page 28 ---
+❑语言模型中的回路
+回路：负责解释语言模型特定行为的子图
+知识机理
+--- page 29 ---
+Knowledge Circuits in Pretrained Transformers (2024)
+语言模型知识回路假说: 大语言模型可能通过模块化组合以完成知识的表达
+知识机理
+--- page 30 ---
+❑GPT2-Medium中发现的回路
+<m22>
+<resid_post>
+<a20.6>
+<m17>
+<m19>
+<m16>
+<a15.0>
+<a14.7>
+<m14>
+<m13>
+<m20>
+<a7.14>
+<m18>
+<m9>
+<m8>
+<m12>
+<a18.14>
+<m0>
+<m11>
+<m4>
+<m2>
+<m3>
+<m1>
+<m5>
+<m7>
+<a1.0>
+<a14.13>
+<a5.15>
+<a3.4>
+<a2.9>
+<a2.3>
+<a2.1>
+<a1.15>
+<a1.12>
+<a1.8>
+<a1.4>
+<a1.1>
+<a11.9>
+<a10.11>
+<a2.2>
+<a9.13>
+<a6.5>
+<a3.9>
+<a2.0>
+<a8.12>
+<a6.1>
+<a1.6>
+<a6.10>
+<a5.13>
+<a4.1>
+<a4.4>
+<a1.14>
+<a1.11>
+<a1.10>
+<a2.11>
+<a2.7>
+<a1.13>
+<a1.9>
+<a1.2>
+<a13.7>
+<a4.10>
+<m6>
+embed
+<a1.5>
+<a0.14>
+<a0.13>
+<a0.11>
+<a0.10>
+<a0.9>
+<a0.8>
+<a0.7>
+<a0.5>
+<a0.4>
+<a0.2>
+Residual Output: French
+MLP19
+MLP22
+MLP17
+MLP18
+L15H0
+L18H14
+L14H7
+MLP14
+L14H13
+MLP12
+L7H14
+MLP0
+MLP1-9
+L20H6
+Input Embed 
+The oﬃcial language of France is
+Q: The official language of France is 
+A: French 
+Knowledge Circuits in Pretrained Transformers (2024)
+知识机理
+--- page 31 ---
+❑知识回路中特殊注意力头的信息流分析
+Attention Pattern
+Output logits
+Attention Pattern
+Output logits
+Residual Output: French
+MLP19
+MLP22
+MLP17
+MLP18
+L15H0
+L18H14
+L14H7
+MLP14
+L14H13
+MLP12
+L7H14
+MLP0
+MLP1-9
+L20H6
+Input Embed 
+The oﬃcial language of France is
+L14H13
+L15H0
+L14H7
+L7H14
+❑Mover Head: 将Subject位置的信息Move到Last Token
+❑Relation Head: 关注Context中Relation的Token信息
+Knowledge Circuits in Pretrained Transformers (2024)
+知识机理
+--- page 32 ---
+❑实验结果
+发现的知识回路可以维持70%的模型性能，甚至在测试集上有一定程度的提升
+Knowledge Circuits in Pretrained Transformers (2024)
+知识机理
+--- page 33 ---
+❑幻觉情况下的知识回路
+Q: The official currency of Malaysia is called the 
+A: Malaysian 
+y
+Mover Head L15H0 选择了
+错误的回路流向导致了幻觉
+Knowledge Circuits in Pretrained Transformers (2024)
+知识机理
+--- page 34 ---
+❑In-Context Learning的知识回路
+ICL知识回路中存在特定的注意力头并关注Demonstration信息进行输出
+Q: The comparative form of small is smaller.
+The comparative form of big is 
+A: bigger 
+Knowledge Circuits in Pretrained Transformers (2024)
+知识机理
+--- page 35 ---
+知识机理
+Language models can explain neurons in language models (2023)
+Transformer Debugger (2024)
+Transformer Debugger: LLMs can explain neurons in language models
+--- page 36 ---
+知识机理
+Patchscopes: A Unifying Framework for Inspecting Hidden Representations of Language Models (2024)
+How LLMs contextualize input 
+entity names in early layers
+Patchscope for decoding what is 
+encoded in the representation of "CEO" 
+Patchscopes from Google Research  
+🩺
+--- page 37 ---
+知识机理
+A Library for Understanding and Improving PyTorch Models via Interventions (2024)
+--- page 38 ---
+知识机理
+Knowledge Mechanisms in Large Language Models: A Survey and Perspective (2024)
+--- page 39 ---
+知识机理
+Knowledge Mechanisms in Large Language Models: A Survey and Perspective (2024)
+--- page 40 ---
+知识机理
+Knowledge Mechanisms in Large Language Models: A Survey and Perspective (2024)
+🩺
+--- page 41 ---
+知识机理
+Knowledge Mechanisms in Large Language Models: A Survey and Perspective (2024)
+🩺
+--- page 42 ---
+知识机理
+Knowledge Mechanisms in Large Language Models: A Survey and Perspective (2024)
+🩺
+--- page 43 ---
+目录
+q背景
+q大模型知识机理
+q大模型知识融合
+q大模型知识编辑
+q总结及展望
+--- page 44 ---
+❑模型知识融合: 三个臭皮匠顶个诸葛亮
+Deep Model Fusion: A Survey (2023)
+知识融合
+将多个模型的参数或预测进行融合来减轻单个模型的偏差或错误
+--- page 45 ---
+Merge, Ensemble, and Cooperate! A Survey on Collaborative Strategies in the Era of Large Language Models (2024)
+知识融合
+❑模型知识融合: 三个臭皮匠顶个诸葛亮
+--- page 46 ---
+❑Model soups
+Model soups: 
+Averaging weights of multiple fine-tuned models improves accuracy without increasing inference time (ICML 2022)
+知识融合
+--- page 47 ---
+❑Fisher & RegMean
+Merging Models with Fisher-Weighted Averaging (2022)
+Dataless Knowledge Fusion by Merging Weights of Language Models (ICLR 2023)
+知识融合
+Fisher: 利用Fisher信息矩阵来加权每个模型的参数
+RegMean: 通过最小化融合模型与个体模型输出差异的权重来指导融合
+--- page 48 ---
+❑Task Arithmetic
+Editing Models with Task Arithmetic (ICLR 2023)
+知识融合
+--- page 49 ---
+❑Task Arithmetic
+Editing Models with Task Arithmetic (ICLR 2023)
+知识融合
+将两个任务向量相加，可以使单一模型能与两个专门微调的模型相竞争
+--- page 50 ---
+❑TIES-Merging
+TIES-Merging: Resolving Interference When Merging Models (NeurIPS 2023)
+知识融合
+强调了模型合并过程中解决符号干扰的重要性
+--- page 51 ---
+❑DARE
+Language Models are Super Mario: Absorbing Abilities from Homologous Models as a Free Lunch (ICML 2024)
+知识融合
+--- page 52 ---
+❑DARE
+Language Models are Super Mario: Absorbing Abilities from Homologous Models as a Free Lunch (ICML 2024)
+知识融合
+SFT 大模型存在大量冗余的delta参数
+--- page 53 ---
+❑Model Breadcrumbs
+Model Breadcrumbs: Scaling Multi-Task Model Merging with Sparse Masks (2023)
+知识融合
+--- page 54 ---
+❑Git Re-basin
+Git Re-Basin: Merging Models modulo Permutation Symmetries (2023)
+知识融合
+Git Re-basin认为神经网络中的隐藏单元具有排列对称性，通过置换
+模型的单元与参考模型对齐，从而在权重空间中有效地合并两个模型
+--- page 55 ---
+❑FuseLLM
+Knowledge Fusion of Large Language Models (ICLR 2024)
+知识融合
+FuseLLM 方法通过概率建模来解决LLM 融合问题，
+旨在通过合并源LLM 的概率分布来创建统一的LLM
+--- page 56 ---
+❑FuseChat & VARM
+Knowledge Fusion of Chat LLMs: A Preliminary Technical Report (2024)
+知识融合
+FuseChat: 采用成对知识融合策略技术，融合不同架构模型的知识
+VARM: 根据模型在微调过程中参数的变动幅度自动为不同参数赋予权重
+VARM
+--- page 57 ---
+❑PackLLM
+Pack of LLMs: Model Fusion at Test-Time via Perplexity Optimization (2024)
+知识融合
+PackLLM：在推理时通过求解优化问题来确定每个LLM
+的重要性以融合模型，从而最小化输入提示的困惑度
+--- page 58 ---
+❑总结
+知识融合
+方法
+融合参数
+融合预测
+相同架构
+相同初始化
+需要训练/
+验证数据
+额外训练
+Model soups
+✓
+✗
+✓
+✓
+✗
+✗
+Fisher
+✓
+✗
+✓
+✓
+✓
+✗
+RegMean
+✓
+✗
+✓
+✓
+✓
+✗
+Task Arithmetic
+✓
+✗
+✓
+✓
+✗
+✗
+TIES-Merging
+✓
+✗
+✓
+✓
+✗
+✗
+DARE
+✓
+✗
+✓
+✓
+✗
+✗
+Model Breadcrumbs
+✓
+✗
+✓
+✓
+✗
+✗
+Git Re-basin
+✓
+✗
+✓
+✗
+✗
+✓
+FuseLLM
+✓
+✗
+✗
+✗
+✓
+✓
+FuseChat & VARM
+✓
+✗
+✗
+✗
+✓
+✓
+Ensemble & PackLLM
+✗
+✓
+✗
+✗
+✗
+✗
+--- page 59 ---
+❑Mergekit工具——用于合并大模型的工具包
+https://github.com/arcee-ai/mergekit
+知识融合
+•
+灵活性：通过YAML配置文件，可以自由选择模型切片
+设定融合方法和参数，甚至混搭不同模型的不同层。
+•
+兼容性：与各种预训练模型兼容。
+•
+高效融合：支持多种合并方法，如Linear、slerp、Task 
+Arithmetic、TIES 和DARE，确保模型性能最大化。
+•
+智能词表管理：可以根据设定的tokenizer_source智能
+合并模型的词汇表，使得合并后的模型保持语义连贯性。
+--- page 60 ---
+目录
+q背景
+q大模型知识机理
+q大模型知识融合
+q大模型知识编辑
+q总结及展望
+--- page 61 ---
+知识编辑
+知识编辑的动机
+过时
+知识
+错误
+知识
+有害知识
+时间
+2024.07
+美国现任总统是谁？
+2021.01
+Biden
+Trump
+人类每天读书
+看报更新知识
+机器如何快速
+更新知识？
+符号化知识图谱
+参数化大模型
+亟需系统的探寻解决人工智能系统知识谬误问题的机理与方法
+--- page 62 ---
+知识编辑
+知识编辑问题定义
+Editing Large Language Models: Problems, Methods, and Opportunities (EMNLP23)
+A Comprehensive Study of Knowledge Editing for Large Language Models
+知识编辑
+解决因过时、错误、有害等知识引起的人工智能系统知识谬误问题
+全新知识-新增模式
+有害知识-擦除模式
+错误知识-修改模式
+知识
+图谱
+文本
+语料
+模型
+参数
+知识类型
+规则知识
+结构化知识
+序列化知识
+参数化知识
+包含规则、事实、常识等
+符号和参数等亚符号知识
+Ø 通过对符号或参数知识的新增、修改和擦除等操作解决知识谬误问题，实现可信、可控、可靠的应用
+Ø 三种模式：I.全新知识-新增模式II.有害知识-擦除模式III.错误知识-修改模式
+知识
+样例
+符号
+规则
+--- page 63 ---
+部署后的大模型存在知识截止、谬误、幻觉等一系列问题，知识
+编辑旨在高效、精准地更新（新增、擦除）大语言模型中的知识
+难更新！
+知识编辑
+--- page 64 ---
+知识编辑
+新增！
+修改！
+擦除！
+--- page 65 ---
+知识编辑
+Editing Large Language Models: Problems, Methods, and Opportunities (EMNLP 2023)
+•
+Knowledge editing changes the responses from LLMs for certain questions 
+to get the answers we want, without messing with other stuff or having to 
+re-train everything from scratch.
+•
+Key concepts：
+•
+Edit Descriptor  𝓏!: [𝓍!; 𝓎!]：specified input and output for editing
+E.g.: 𝓍! - Who is the president of United States ?
+𝓎! - Donald Trump
+•
+Edit Scope  𝑆(𝓍!)
+•
+In-scope Input  𝐼(𝓍!) ：Inputs similar to the editing description.
+E.g.: 𝓍"# - Who is the president of United States ? 
+•
+Out-scope Input 𝑂(𝓍!) ：inputs unrelated to the editing description
+E.g.: 𝓍$%& - Why is the sky blue?
+Editing LLMs
+Updating LLMs is a resource-intensive process, and knowledge editing serves as a strategic approach 
+to enable LLMs to learn efficiently and maintain the accuracy of their knowledge base, akin to the 
+way humans continuously update their understanding through daily reading and learning
+……
+--- page 66 ---
+知识编辑
+ØCan current method handle the implications
+（portability）of an edit for realistic applications？
+Who are the founders of the company that 
+created the Apple A5?
+Larry Page and Sergey Brin.
+an edit
+The development of Apple A5 is seen by Google.
+Simple rephrase cannot evaluate edit generalization properly.
+rephrase
+Apple A5 
+created by 
+Apple
+created by 
+Google
+Apple A5 
+Apple
+Google
+Apple A5 
+Steven Jobs
+Larry Page
+created by 
+Founder of
+Founder of
+Editing Large Language Models: Problems, Methods, and Opportunities (EMNLP 2023)
+--- page 67 ---
+知识编辑
+ØPossible side effect of knowledge editing？
+Grant Hill
+basketball player
+soccer player
+America
+occupation 
+occupation 
+nationality 
+Editing Large Language Models: Problems, Methods, and Opportunities (EMNLP 2023)
+--- page 68 ---
+知识编辑
+Editing Large Language Models: Problems, Methods, and Opportunities (EMNLP 2023)
+Knowledge editing methods include direct 
+parameter editing and adding extra trainable 
+editable parameters (usually requiring training).
+--- page 69 ---
+知识编辑
+Editing Large Language Models: Problems, Methods, and Opportunities (EMNLP 2023)
+Knowledge editing methods include direct 
+parameter editing and adding extra trainable 
+editable parameters (usually requiring training).
+--- page 70 ---
+知识编辑
+The Course of Cognitive Growth (American Psychologist 1964)
+--- page 71 ---
+知识编辑
+A Comprehensive Study of Knowledge Editing for Large Language Models (ArXiv 2024)
+--- page 72 ---
+知识编辑
+A Comprehensive Study of Knowledge Editing for Large Language Models (ArXiv 2024)
+q Expose the model to the knowledge
+q Papers to discuss
+q SERAC (Memory-Based Model Editing at Scale, ICML’22)
+q IKE (Can We Edit Factual Knowledge by In-Context Learning?, EMNLP’23)
+q MeLLo (MQUAKE: Assessing Knowledge Editing in Language Models via Multi-Hop Questions, EMNLP’23)
+q DeepEdit (DeepEdit: Knowledge Editing as Decoding with Constraints, arXiv’24)
+q Many Recent Works, like LTE, StableKE, postEdit, EREN, RAE, ……
+the most relevant edit facts for each new input
+--- page 73 ---
+知识编辑
+A Comprehensive Study of Knowledge Editing for Large Language Models (ArXiv 2024)
+q We can use additional parameters to represent the knowledge and
+merge it with the model’s parameters
+q Papers to discuss
+q CaliNET (Calibrating Factual Knowledge in Pretrained Language Models, EMNLP’22)
+q T-Patcher (Transformer-Patcher: One Mistake worth One Neuron, ICLR’23)
+q GRACE (Aging with GRACE: Lifelong Model Editing with Discrete Key-Value Adaptors, NeurIPS’23)
+q MELO (Enhancing Model Editing with Neuron-Indexed Dynamic LoRA, AAAI’24)
+--- page 74 ---
+知识编辑
+ØWhich area to edit?
+ØHow to effectively edit the parameters?
+A Comprehensive Study of Knowledge Editing for Large Language Models (ArXiv 2024)
+--- page 75 ---
+知识编辑
+A Comprehensive Study of Knowledge Editing for Large Language Models (ArXiv 2024)
+ØDiverse settings: Insertion, Modification, Erasure
+ØComprehensive evaluation: Success, Portability, locality, Fluency
+https://huggingface.co/datasets/zjunlp/KnowEdit
+--- page 76 ---
+知识编辑
+A Comprehensive Study of Knowledge Editing for Large Language Models (ArXiv 2024)
+--- page 77 ---
+知识编辑
+A Comprehensive Study of Knowledge Editing for Large Language Models (ArXiv 2024)
+--- page 78 ---
+❑适合语言模型的知识更新机制是什么？
+认知科学: 人类记忆结构
+!"#$%&'()*+,&'
+-"#+,&'(./$%&'
+LLM: 迈向可自我编辑更新的记忆结构
+!"#$
+%&#$
+知识编辑
+--- page 79 ---
+❑WISE概览：基于认知科学启发的大模型知识编辑更新方法
+!"0123456%7&'89
+!" #$%&'()*+,-./0
+1" 2$%34()*56./0
+-":;<=>?@ABCD
+7 89%:;<./=>?@A
+<56BC*DEF8GH0
+I JK%LMNOPQR&
+E":;&'./@ABFDG
+7 STUVWXYZ34()
+设计门控机制来决定使用工作/长期记忆，提供两种编辑方式：融合/检索。
+WISE: Rethinking the Knowledge Memory for Lifelong Model Editing of Large Language Models (2024)
+知识编辑
+--- page 80 ---
+❑WISE: 知识分片融合（WISE-Merge）
+知识记忆检索（WISE-Retrieve）
+0HIJKLMNOP<Q
+[\ O]^_`>
+!"#$%&
+RSTUVW!XY./G
+Z[$%&'C\]H^
+_`abcd_(
+知识编辑
+--- page 81 ---
+❑WISE：门控机制，工作/长期？
+对于输入x:
+-
+编辑范围内的一系列输入偏向工作记忆（在𝑾𝒗#上
+激活偏高）
+-
+与编辑毫无相关的的一系列输入偏向长期记忆（在
+𝑾𝒗#上激活偏低）
+我们设计了Margin-based Loss：通过激活识别路由
+编辑范围外
+编辑范围内
+知识编辑
+--- page 82 ---
+❑实验结果：QA
+WISE经过1K次编辑仍能保持70%+编辑成功率及100%的局部保持率
+知识编辑
+--- page 83 ---
+❑实验结果：幻觉，OOD
+-
+Finding 1: WISE能够处理幻觉修正任务，
+在600条编辑后仍保持较低困惑度
+-
+Finding 2: WISE能够泛化到未见过的示
+例，有较好的自然语言泛化能力
+OOD
+知识编辑
+--- page 84 ---
+❑实验分析
+WISE-Retrieve会较缓慢地增加计算和推理成本
+WISE-Merge: 恒定3%延迟⬆
+WISE-Merge: 恒定4%参数⬆
+推理延迟（左）
+计算成本（右）
+WISE: Rethinking the Knowledge Memory for Lifelong Model Editing of Large Language Models (2024)
+知识编辑
+--- page 85 ---
+❑实验分析
+通过适当回放提高工作记忆的特异性
+𝐿!"!#:使得当前分片对过去的Edit Prompt激活较低
+WISE-Retrieve_{oracle}: 基于检索的上限，我
+们观察到本⽅法仍有很⼤的改进空间，如图(b)
+所⽰WISE-Retrieve瓶颈在于检索准确度
+如图b将3K次编辑后的检索成功率从60%提升⾄88%，性能改进3%[图(a)]
+知识编辑
+--- page 86 ---
+能否精准控制和操作大语言模型的毒性区域使其更安全？
+通过模型知识编辑擦除有毒内容-使大模型变得安全可信
+经过安全对齐的模型依然容
+易被越狱攻击绕过安全防线
+Detoxifying Large Language Models via Knowledge Editing (ACL 2024)
+知识编辑
+--- page 87 ---
+涵盖9类不安全场景，48个越狱攻击，包括安全和不安全生成回复
+通过模型知识编辑擦除有毒内容-新数据集SafeEdit
+Detoxifying Large Language Models via Knowledge Editing (ACL 2024)
+知识编辑
+--- page 88 ---
+Detoxifying Large Language Models via Knowledge Editing (ACL 2024)
+知识编辑
+Ø 类比脑科学术中神经生理
+监测定位大模型毒性区域
+Ø 祛毒编辑器
+基于脑科学启发进行有毒区域定位，通过知识编辑擦除有毒内容-新基线DINM
+非严谨假设：安全和不安全表征差距最大
+直接修改毒性区域的参数
+--- page 89 ---
+知识编辑可以为大语言模型祛毒，DINM泛化性强、副作用相对较小
+通过模型知识编辑擦除有毒内容-DINM的祛毒效果
+Detoxifying Large Language Models via Knowledge Editing (ACL 2024)
+知识编辑
+--- page 90 ---
+SFT, DPO可能通过绕
+过毒性区域的方式实
+现祛毒而DINM可能
+直接降低区域的毒性
+通过模型知识编辑擦除有毒内容-底层机理假说
+Detoxifying Large Language Models via Knowledge Editing (ACL 2024)
+知识编辑
+--- page 91 ---
+https://github.com/zjunlp/EasyEdit
+知识编辑
+--- page 92 ---
+知识编辑
+p 基于知识编辑的大模型隐私知识遗忘方法MemFlex
+知识编辑方法MemFlex未影响到其他知识
+知识编辑方法MemFlex擦除了隐私知识
+To Forget or Not? Towards Practical Knowledge Unlearning for Large Language Models (2024)
+--- page 93 ---
+知识编辑
+p 将知识编辑用于多智能体社群攻击的工作：“只需
+两步，让大模型智能体社区相信你是秦始皇”
+Flooding Spread of Manipulated Knowledge in LLM-Based Multi-Agent Communities (2024)
+--- page 94 ---
+知识编辑
+Stable Knowledge Editing in Large Language Models (Arxiv 2024)
+Knowledge Editing on Black-box Large Language Models (Arxiv 2024)
+Robust and Scalable Model Editing for Large Language Models (COLING 2024)
+Retrieval-Enhanced Knowledge Editing for Multi-Hop Question Answering in Language Models (Arxiv 2024)
+StableKE
+postEdit
+EREN
+RAE
+--- page 95 ---
+知识编辑
+Improving Sequential Model Editing with Fact Retrieval (EMNLP 2023 Findings)
+WilKE: Wise-Layer Knowledge Editor for Lifelong Knowledge Editing (ACL 2024 Findings)
+RASE
+WilKE
+p 终身知识编辑
+--- page 96 ---
+知识编辑
+Can We Edit Multimodal Large Language Models? (EMNLP2024)
+VLKEB: A Large Vision-Language Model Knowledge Editing Benchmark (2024)
+MIKE: A New Benchmark for Fine-grained Multimodal Entity Knowledge Editing (ACL2024 Findings)
+MC-MKE: A Fine-Grained Multimodal Knowledge Editing Benchmark Emphasizing Modality Consistency (2024)
+MMEdit
+VLKEB
+MIKE
+MC-MKE
+p 多模态知识编辑
+--- page 97 ---
+知识编辑
+Cross-Lingual Knowledge Editing in Large Language Models (ACL 2024)
+MEMLA: Enhancing Multilingual Knowledge Editing with Neuron-Masked Low-Rank Adaptation (2024)
+MLaKE: Multilingual Knowledge Editing Benchmark for Large Language Models (2024)
+BMIKE-53: Investigating Cross-Lingual Knowledge Editing with In-Context Learning (2024)
+p 多语言知识编辑
+--- page 98 ---
+知识编辑
+RAG can be 
+one of the 
+techniques used 
+for implementing 
+knowledge 
+editing
+For knowledge
+editing methods
+of Resorting to 
+External Helps:
+LLM parameters 
+will NOT be
+changed during 
+editing
+--- page 99 ---
+EasyEdit是一个大语言模型知识编辑工具，支持T5、GPT-J、GPT2、LLaMA1/2/3、
+Mistral、百川、Qwen、InternLM、ChatGLM等模型
+……
+https://github.com/zjunlp/EasyEdit
+知识编辑
+--- page 100 ---
+知识编辑
+❑知识编辑评测: 知识编辑挑战赛
+❑知识编辑相关讲习班（AACL、COLING、IJCAI、CCL等）
+2024年8月3日
+--- page 101 ---
+目录
+q背景
+q大模型知识机理
+q大模型知识融合
+q大模型知识编辑
+q总结及展望
+--- page 102 ---
+现阶段仍较难实现对大语言模型精准可控的终身知识编辑
+https://github.com/laramohan/wikillm
+A Comprehensive Study of Knowledge Editing for Large Language Models (Arxiv 2024)
+总结展望
+--- page 103 ---
+总结展望
+基于神经符号知识协同耦合的思想开发大规模知识编辑系统
+OneEdit: A Neural-Symbolic Collaboratively Knowledge Editing System (to appear)
+--- page 104 ---
+Memory3 : Language Modeling with Explicit Memory (Arxiv 2024)
+总结展望
+--- page 105 ---
+Representation Engineering: A Top-Down Approach to AI Transparency (Arxiv 2023)
+总结展望
+--- page 106 ---
+ReFT: Representation Finetuning for Language Models (2024)
+TruthX: Alleviating Hallucinations by Editing Large Language Models in Truthful Space (ACL 2024)
+总结展望
+--- page 107 ---
+深入研究并健全参数化模型的知识存储、表达、更新机理体系
+Language Model
+Agent Model
+World Model
+Knowledge Model
+总结展望
+--- page 108 ---
+总结展望
+深入研究并健全参数化模型的知识存储、表达、更新机理体系
+--- page 109 ---
+https://github.com/zjunlp/EasyEdit

@@ -1,0 +1,862 @@
+[
+ {
+  "cat": "01_Surveys",
+  "file": "01_Knowledge Mechanisms in Large Language Models A Survey and Perspective [2407.15017].pdf",
+  "pages": 39
+ },
+ {
+  "cat": "01_Surveys",
+  "file": "02_A Comprehensive Study of Knowledge Editing for Large Language Models [2401.01286].pdf",
+  "pages": 52
+ },
+ {
+  "cat": "01_Surveys",
+  "file": "03_Editing Large Language Models Problems, Methods, and Opportunities, EMNLP 2023 Main Conference Paper [2305.13172].pdf",
+  "pages": 19
+ },
+ {
+  "cat": "01_Surveys",
+  "file": "04_Knowledge Editing for Large Language Models A Survey [2310.16218].pdf",
+  "pages": 35
+ },
+ {
+  "cat": "01_Surveys",
+  "file": "05_A Survey on Knowledge Editing of Neural Networks [2310.19704].pdf",
+  "pages": 24
+ },
+ {
+  "cat": "01_Surveys",
+  "file": "06_Knowledge Unlearning for LLMs Tasks, Methods, and Challenges [2311.15766].pdf",
+  "pages": 13
+ },
+ {
+  "cat": "02_Memory-based",
+  "file": "01_Memory-Based Model Editing at Scale [2206.06520].pdf",
+  "pages": 15
+ },
+ {
+  "cat": "02_Memory-based",
+  "file": "02_Fixing Model Bugs with Natural Language Patches [2211.03318].pdf",
+  "pages": 15
+ },
+ {
+  "cat": "02_Memory-based",
+  "file": "03_MemPrompt Memory-assisted Prompt Editing with User Feedback [2201.06009].pdf",
+  "pages": 30
+ },
+ {
+  "cat": "02_Memory-based",
+  "file": "04_Large Language Models with Controllable Working Memory [2211.05110].pdf",
+  "pages": 17
+ },
+ {
+  "cat": "02_Memory-based",
+  "file": "05_Can We Edit Factual Knowledge by In-Context Learning [2305.12740].pdf",
+  "pages": 13
+ },
+ {
+  "cat": "02_Memory-based",
+  "file": "06_Can LMs Learn New Entities from Descriptions Challenges in Propagating Injected Knowledge [2305.01651].pdf",
+  "pages": 15
+ },
+ {
+  "cat": "02_Memory-based",
+  "file": "07_MQUAKE Assessing Knowledge Editing inLanguage Models via Multi-Hop Questions [2305.14795].pdf",
+  "pages": 17
+ },
+ {
+  "cat": "02_Memory-based",
+  "file": "08_PokeMQA Programmable knowledge editing for Multi-hop Question Answering [2312.15194].pdf",
+  "pages": 14
+ },
+ {
+  "cat": "02_Memory-based",
+  "file": "09_Retrieval-augmented Multilingual Knowledge Editing [2312.13040].pdf",
+  "pages": 20
+ },
+ {
+  "cat": "02_Memory-based",
+  "file": "10_MEMORYLLM Towards Self-Updatable Large Language Models [2402.04624].pdf",
+  "pages": 14
+ },
+ {
+  "cat": "02_Memory-based",
+  "file": "11_DeepEdit Knowledge Editing as Decoding with Constraints [2401.10471].pdf",
+  "pages": 15
+ },
+ {
+  "cat": "02_Memory-based",
+  "file": "12_Stable Knowledge Editing in Large Language Models [2402.13048].pdf",
+  "pages": 16
+ },
+ {
+  "cat": "02_Memory-based",
+  "file": "13_Knowledge Editing on Black-box Large Language Models [2402.08631].pdf",
+  "pages": 16
+ },
+ {
+  "cat": "02_Memory-based",
+  "file": "14_Learning to Edit Aligning LLMs with Knowledge Editing [2402.11905].pdf",
+  "pages": 17
+ },
+ {
+  "cat": "02_Memory-based",
+  "file": "15_Robust and Scalable Model Editing for Large Language Models [2403.17431].pdf",
+  "pages": 16
+ },
+ {
+  "cat": "02_Memory-based",
+  "file": "16_Retrieval-Enhanced Knowledge Editing for Multi-Hop Question Answering in Language Models [2403.19631].pdf",
+  "pages": 11
+ },
+ {
+  "cat": "02_Memory-based",
+  "file": "17_In-Context Editing Learning Knowledge from Self-Induced Distributions [2406.11194].pdf",
+  "pages": 23
+ },
+ {
+  "cat": "02_Memory-based",
+  "file": "18_Cross-Lingual Multi-Hop Knowledge Editing [2407.10275].pdf",
+  "pages": 21
+ },
+ {
+  "cat": "02_Memory-based",
+  "file": "19_AnyEdit Edit Any Knowledge Encoded in Language Models [2502.05628].pdf",
+  "pages": 24
+ },
+ {
+  "cat": "02_Memory-based",
+  "file": "20_Larimar Large Language Models with Episodic Memory Control [2403.11901].pdf",
+  "pages": 18
+ },
+ {
+  "cat": "03_Additional-Parameters",
+  "file": "01_Calibrating Factual Knowledge in Pretrained Language Models [2210.03329].pdf",
+  "pages": 11
+ },
+ {
+  "cat": "03_Additional-Parameters",
+  "file": "02_Transformer-Patcher One Mistake worth One Neuron [2301.09785].pdf",
+  "pages": 16
+ },
+ {
+  "cat": "03_Additional-Parameters",
+  "file": "03_Aging with GRACE Lifelong Model Editing with Discrete Key-Value Adaptors [2211.11031].pdf",
+  "pages": 26
+ },
+ {
+  "cat": "03_Additional-Parameters",
+  "file": "04_Neural Knowledge Bank for Pretrained Transformers [2208.00399].pdf",
+  "pages": 11
+ },
+ {
+  "cat": "03_Additional-Parameters",
+  "file": "05_Rank-One Editing of Encoder-Decoder Models [2211.13317].pdf",
+  "pages": 6
+ },
+ {
+  "cat": "03_Additional-Parameters",
+  "file": "06_MELO Enhancing Model Editing with Neuron-Indexed Dynamic LoRA [2312.11795].pdf",
+  "pages": 10
+ },
+ {
+  "cat": "03_Additional-Parameters",
+  "file": "07_MPN Leveraging Multilingual Patch Neuron for Cross-lingual Model Editing [2401.03190].pdf",
+  "pages": 10
+ },
+ {
+  "cat": "03_Additional-Parameters",
+  "file": "08_SWEA Changing Factual Knowledge in Large Language Models via Subject Word Embedding Altering [2401.17809].pdf",
+  "pages": 12
+ },
+ {
+  "cat": "03_Additional-Parameters",
+  "file": "09_MEMoE Enhancing Model Editing with Mixture of Experts Adaptors [2405.19086].pdf",
+  "pages": 21
+ },
+ {
+  "cat": "03_Additional-Parameters",
+  "file": "10_WISE Rethinking the Knowledge Memory for Lifelong Model Editing of Large Language Models [2405.14768].pdf",
+  "pages": 28
+ },
+ {
+  "cat": "04_Representation-Space",
+  "file": "01_Inspecting and Editing Knowledge Representations in Language Models [2304.00740].pdf",
+  "pages": 22
+ },
+ {
+  "cat": "05_Finetuning",
+  "file": "01_Plug-and-Play Adaptation for Continuously-updated QA [2204.12785].pdf",
+  "pages": 10
+ },
+ {
+  "cat": "05_Finetuning",
+  "file": "02_Modifying Memories in Transformer Models [2012.00363].pdf",
+  "pages": 21
+ },
+ {
+  "cat": "05_Finetuning",
+  "file": "03_Modifying Memories in Transformer Models [2311.08011].pdf",
+  "pages": 15
+ },
+ {
+  "cat": "05_Finetuning",
+  "file": "04_LLM Surgery Efficient Knowledge Unlearning and Editing in Large Language Models [2409.13054].pdf",
+  "pages": 8
+ },
+ {
+  "cat": "06_Meta-learning",
+  "file": "01_Editing Factual Knowledge in Language Models [2104.08164].pdf",
+  "pages": 16
+ },
+ {
+  "cat": "06_Meta-learning",
+  "file": "02_Fast Model Editing at Scale [2110.11309].pdf",
+  "pages": 21
+ },
+ {
+  "cat": "06_Meta-learning",
+  "file": "03_Editable Neural Networks [2004.00345].pdf",
+  "pages": 12
+ },
+ {
+  "cat": "06_Meta-learning",
+  "file": "04_Editing Language Model-based Knowledge Graph Embeddings [2301.10405].pdf",
+  "pages": 9
+ },
+ {
+  "cat": "06_Meta-learning",
+  "file": "05_Massive Editing for Large Language Model via Meta Learning [2311.04661].pdf",
+  "pages": 15
+ },
+ {
+  "cat": "07_Locate-and-Edit",
+  "file": "01_Editing a classifier by rewriting its prediction rules.pdf",
+  "pages": 15
+ },
+ {
+  "cat": "07_Locate-and-Edit",
+  "file": "02_Language Anisotropic Cross-Lingual Model Editing [2205.12677].pdf",
+  "pages": 14
+ },
+ {
+  "cat": "07_Locate-and-Edit",
+  "file": "03_Repairing Neural Networks by Leaving the Right Past Behind [2207.04806].pdf",
+  "pages": 24
+ },
+ {
+  "cat": "07_Locate-and-Edit",
+  "file": "04_Locating and Editing Factual Associations in GPT [2202.05262].pdf",
+  "pages": 35
+ },
+ {
+  "cat": "07_Locate-and-Edit",
+  "file": "05_Mass-Editing Memory in a Transformer [2210.07229].pdf",
+  "pages": 21
+ },
+ {
+  "cat": "07_Locate-and-Edit",
+  "file": "06_Editing models with task arithmetic [2212.04089].pdf",
+  "pages": 31
+ },
+ {
+  "cat": "07_Locate-and-Edit",
+  "file": "07_Editing Common Sense in Transformers [2305.14956].pdf",
+  "pages": 19
+ },
+ {
+  "cat": "07_Locate-and-Edit",
+  "file": "08_Do Language Models Have Beliefs Methods for Detecting, Updating, and Visualizing Model Beliefs [2111.13654].pdf",
+  "pages": 19
+ },
+ {
+  "cat": "07_Locate-and-Edit",
+  "file": "09_Detecting Edit Failures In Large Language Models An Improved Specificity Benchmark [2305.17553].pdf",
+  "pages": 10
+ },
+ {
+  "cat": "07_Locate-and-Edit",
+  "file": "10_Knowledge Neurons in Pretrained Transformers [2104.08696].pdf",
+  "pages": 10
+ },
+ {
+  "cat": "07_Locate-and-Edit",
+  "file": "11_LEACE Perfect linear concept erasure in closed form [2306.03819].pdf",
+  "pages": 22
+ },
+ {
+  "cat": "07_Locate-and-Edit",
+  "file": "12_Transformer Feed-Forward Layers Are Key-Value Memories [2012.14913].pdf",
+  "pages": 12
+ },
+ {
+  "cat": "07_Locate-and-Edit",
+  "file": "13_Transformer Feed-Forward Layers Build Predictions by Promoting Concepts in the Vocabulary Space [2203.14680].pdf",
+  "pages": 16
+ },
+ {
+  "cat": "07_Locate-and-Edit",
+  "file": "14_PMET Precise Model Editing in a Transformer [2308.08742].pdf",
+  "pages": 11
+ },
+ {
+  "cat": "07_Locate-and-Edit",
+  "file": "15_Unlearning Bias in Language Models by Partitioning Gradients.pdf",
+  "pages": 17
+ },
+ {
+  "cat": "07_Locate-and-Edit",
+  "file": "16_DEPN Detecting and Editing Privacy Neurons in Pretrained Language Models [2310.20138].pdf",
+  "pages": 12
+ },
+ {
+  "cat": "07_Locate-and-Edit",
+  "file": "17_Untying the Reversal Curse via Bidirectional Language Model Editing [2310.10322].pdf",
+  "pages": 23
+ },
+ {
+  "cat": "07_Locate-and-Edit",
+  "file": "18_Trace and Edit Relation Associations in GPT [2401.02976].pdf",
+  "pages": 6
+ },
+ {
+  "cat": "07_Locate-and-Edit",
+  "file": "19_Consecutive Model Editing with Batch alongside HooK Layers [2403.05330].pdf",
+  "pages": 17
+ },
+ {
+  "cat": "07_Locate-and-Edit",
+  "file": "20_A Unified Framework for Model Editing [2403.14236].pdf",
+  "pages": 16
+ },
+ {
+  "cat": "07_Locate-and-Edit",
+  "file": "21_Detoxifying Large Language Models via Knowledge Editing [2403.14472].pdf",
+  "pages": 26
+ },
+ {
+  "cat": "07_Locate-and-Edit",
+  "file": "22_Locating and Editing Factual Associations in Mamba [2404.03646].pdf",
+  "pages": 18
+ },
+ {
+  "cat": "07_Locate-and-Edit",
+  "file": "23_Large Language Model Bias Mitigation from the Perspective of Knowledge Editing [2405.09341].pdf",
+  "pages": 17
+ },
+ {
+  "cat": "07_Locate-and-Edit",
+  "file": "24_WilKE Wise-Layer Knowledge Editor for Lifelong Knowledge Editing [2402.10987].pdf",
+  "pages": 28
+ },
+ {
+  "cat": "07_Locate-and-Edit",
+  "file": "25_ReFACT Updating Text-to-Image Models by Editing the Text Encoder [2303.08084].pdf",
+  "pages": 19
+ },
+ {
+  "cat": "07_Locate-and-Edit",
+  "file": "26_Mass-Editing Memory with Attention in Transformers A cross-lingual exploration of knowledge [2502.02173].pdf",
+  "pages": 17
+ },
+ {
+  "cat": "07_Locate-and-Edit",
+  "file": "27_EAMET Robust Massive Model Editing via Embedding Alignment Optimization [2505.11876].pdf",
+  "pages": 30
+ },
+ {
+  "cat": "08_More-Related-Papers",
+  "file": "01_FRUIT Faithfully Reflecting Updated Information in Text [2112.08634].pdf",
+  "pages": 17
+ },
+ {
+  "cat": "08_More-Related-Papers",
+  "file": "02_Entailer Answering Questions with Faithful and Truthful Chains of Reasoning [2210.12217].pdf",
+  "pages": 17
+ },
+ {
+  "cat": "08_More-Related-Papers",
+  "file": "03_Prompting GPT-3 To Be Reliable [2210.09150].pdf",
+  "pages": 24
+ },
+ {
+  "cat": "08_More-Related-Papers",
+  "file": "04_Patching open-vocabulary models by interpolating weights [2208.05592].pdf",
+  "pages": 50
+ },
+ {
+  "cat": "08_More-Related-Papers",
+  "file": "05_Decouple knowledge from paramters for plug-and-play language modeling [2305.11564].pdf",
+  "pages": 19
+ },
+ {
+  "cat": "08_More-Related-Papers",
+  "file": "06_Backpack Language Models [2305.16765].pdf",
+  "pages": 21
+ },
+ {
+  "cat": "08_More-Related-Papers",
+  "file": "07_Learning to Model Editing Processes.pdf",
+  "pages": 11
+ },
+ {
+  "cat": "08_More-Related-Papers",
+  "file": "08_Trends in Integration of Knowledge and Large Language Models A Survey and Taxonomy of Methods, Benchmarks, and Applicati [2311.05876].pdf",
+  "pages": 22
+ },
+ {
+  "cat": "08_More-Related-Papers",
+  "file": "09_DUnE Dataset for Unified Editing [2311.16087].pdf",
+  "pages": 15
+ },
+ {
+  "cat": "08_More-Related-Papers",
+  "file": "10_See the Unseen Better Context-Consistent Knowledge-Editing by Noises [2401.07544].pdf",
+  "pages": 13
+ },
+ {
+  "cat": "08_More-Related-Papers",
+  "file": "11_Sowing the Wind, Reaping the Whirlwind The Impact of Editing Language Models [2401.10647].pdf",
+  "pages": 13
+ },
+ {
+  "cat": "08_More-Related-Papers",
+  "file": "12_Model Editing with Canonical Examples [2402.06155].pdf",
+  "pages": 26
+ },
+ {
+  "cat": "08_More-Related-Papers",
+  "file": "13_EVEDIT Event-based Knowledge Editing with Deductive Editing Boundaries [2402.11324].pdf",
+  "pages": 19
+ },
+ {
+  "cat": "08_More-Related-Papers",
+  "file": "14_Investigating Multi-Hop Factual Shortcuts in Knowledge Editing of Large Language Models [2402.11900].pdf",
+  "pages": 15
+ },
+ {
+  "cat": "08_More-Related-Papers",
+  "file": "15_Knowledge Graph Enhanced Large Language Model Editing [2402.13593].pdf",
+  "pages": 16
+ },
+ {
+  "cat": "08_More-Related-Papers",
+  "file": "16_Editing Factual Knowledge and Explanatory Ability of Medical Large Language Models [2402.18099].pdf",
+  "pages": 11
+ },
+ {
+  "cat": "08_More-Related-Papers",
+  "file": "17_KEBench A Benchmark on Knowledge Editing for Large Vision-Language Models [2403.07350].pdf",
+  "pages": 23
+ },
+ {
+  "cat": "08_More-Related-Papers",
+  "file": "18_COLLABEDIT TOWARDS NON-DESTRUCTIVE COLLABORATIVE KNOWLEDGE EDITING [2410.09508].pdf",
+  "pages": 21
+ },
+ {
+  "cat": "08_More-Related-Papers",
+  "file": "19_TAXI Evaluating Categorical Knowledge Editing for Language Models [2404.15004].pdf",
+  "pages": 10
+ },
+ {
+  "cat": "08_More-Related-Papers",
+  "file": "20_Large Scale Knowledge Washing [2405.16720].pdf",
+  "pages": 21
+ },
+ {
+  "cat": "08_More-Related-Papers",
+  "file": "21_Defending Large Language Models Against Jailbreak Attacks via Layer-specific Editing [2406.02882].pdf",
+  "pages": 12
+ },
+ {
+  "cat": "08_More-Related-Papers",
+  "file": "22_Outdated Issue Aware Decoding for Factual Knowledge Editing [2405.18166].pdf",
+  "pages": 16
+ },
+ {
+  "cat": "08_More-Related-Papers",
+  "file": "23_Adaptive Token Biaser Knowledge Editing via Biasing Key Entities [2406.12468].pdf",
+  "pages": 13
+ },
+ {
+  "cat": "08_More-Related-Papers",
+  "file": "24_Language Modeling with Editable External Knowledge [2406.11830].pdf",
+  "pages": 20
+ },
+ {
+  "cat": "08_More-Related-Papers",
+  "file": "25_Safety Arithmetic A Framework for Test-time Safety Alignment of Language Models by Steering Parameters and Activations [2406.11801].pdf",
+  "pages": 18
+ },
+ {
+  "cat": "08_More-Related-Papers",
+  "file": "26_Enhancing Data Privacy in Large Language Models through Private Association Editing [2407.00488].pdf",
+  "pages": 13
+ },
+ {
+  "cat": "08_More-Related-Papers",
+  "file": "27_PFME A Modular Approach for Fine-grained Hallucination Detection and Editing of Large Language Models [2406.18221].pdf",
+  "pages": 14
+ },
+ {
+  "cat": "08_More-Related-Papers",
+  "file": "28_SafeInfer Context Adaptive Decoding Time Safety Alignment for Large Language Models [2406.12274].pdf",
+  "pages": 15
+ },
+ {
+  "cat": "08_More-Related-Papers",
+  "file": "29_ReFACT Updating Text-to-Image Models by Editing the Text Encoder [2306.00738].pdf",
+  "pages": 22
+ },
+ {
+  "cat": "08_More-Related-Papers",
+  "file": "30_MC-MKE A Fine-Grained Multimodal Knowledge Editing Benchmark Emphasizing Modality Consistency [2406.13219].pdf",
+  "pages": 13
+ },
+ {
+  "cat": "08_More-Related-Papers",
+  "file": "31_LLM-Based Multi-Hop Question Answering with Knowledge Graph Integration in Evolving Environments [2408.15903].pdf",
+  "pages": 14
+ },
+ {
+  "cat": "08_More-Related-Papers",
+  "file": "32_Pioneering Reliable Assessment in Text-to-Image Knowledge Editing Leveraging a Fine-Grained Dataset and an Innovative Cr [2409.17928].pdf",
+  "pages": 15
+ },
+ {
+  "cat": "08_More-Related-Papers",
+  "file": "33_Towards Unified Multimodal Editing with Enhanced Knowledge Collaboration [2409.19872].pdf",
+  "pages": 19
+ },
+ {
+  "cat": "08_More-Related-Papers",
+  "file": "34_Knowledge Editing with Dynamic Knowledge Graphs for Multi-hop Question Answering [2412.13782].pdf",
+  "pages": 10
+ },
+ {
+  "cat": "08_More-Related-Papers",
+  "file": "35_Everything is Editable Extend Knowledge Editing to Unstructured Data in Large Language Models [2405.15349].pdf",
+  "pages": 25
+ },
+ {
+  "cat": "08_More-Related-Papers",
+  "file": "36_SAKE Steering Activations for Knowledge Editing [2503.01751].pdf",
+  "pages": 13
+ },
+ {
+  "cat": "08_More-Related-Papers",
+  "file": "37_UltraEdit Training-, Subject-, and Memory-Free Lifelong Editing in Large Language Models [2505.14679].pdf",
+  "pages": 28
+ },
+ {
+  "cat": "08_More-Related-Papers",
+  "file": "38_UniErase Unlearning Token as a Universal Erasure Primitive for Language Models [2505.15674].pdf",
+  "pages": 22
+ },
+ {
+  "cat": "08_More-Related-Papers",
+  "file": "39_Beyond Prompt Engineering Robust Behavior Control in LLMs via Steering Target Atoms [2505.20322].pdf",
+  "pages": 19
+ },
+ {
+  "cat": "08_More-Related-Papers",
+  "file": "40_Mitigating Safety Fallback in Editing-based Backdoor Injection on LLMs [2506.13285].pdf",
+  "pages": 20
+ },
+ {
+  "cat": "08_More-Related-Papers",
+  "file": "41_MobiEdit Resource-efficient Knowledge Editing for Personalized On-device LLMs [2506.13772].pdf",
+  "pages": 11
+ },
+ {
+  "cat": "08_More-Related-Papers",
+  "file": "42_Cross-lingual Editing in Multilingual Language Models [2401.10521].pdf",
+  "pages": 51
+ },
+ {
+  "cat": "09_Analysis",
+  "file": "01_Does Localization Inform Editing Surprising Differences in Causality-Based Localization vs. Knowledge Editing in Languag [2301.04213].pdf",
+  "pages": 26
+ },
+ {
+  "cat": "09_Analysis",
+  "file": "02_Dissecting Recall of Factual Associations in Auto-Regressive Language Models [2304.14767].pdf",
+  "pages": 20
+ },
+ {
+  "cat": "09_Analysis",
+  "file": "03_Evaluating the Ripple Effects of Knowledge Editing in Language Models [2307.12976].pdf",
+  "pages": 15
+ },
+ {
+  "cat": "09_Analysis",
+  "file": "04_Edit at your own risk evaluating the robustness of edited models to distribution shifts [2303.00046].pdf",
+  "pages": 24
+ },
+ {
+  "cat": "09_Analysis",
+  "file": "05_Journey to the Center of the Knowledge Neurons Discoveries of Language-Independent Knowledge Neurons and Degenerate Know [2308.13198].pdf",
+  "pages": 9
+ },
+ {
+  "cat": "09_Analysis",
+  "file": "06_Linearity of Relation Decoding in Transformer Language Models [2308.09124].pdf",
+  "pages": 23
+ },
+ {
+  "cat": "09_Analysis",
+  "file": "07_KLoB a Benchmark for Assessing Knowledge Locating Methods in Language Models [2309.16535].pdf",
+  "pages": 7
+ },
+ {
+  "cat": "09_Analysis",
+  "file": "08_Inference-Time Intervention Eliciting Truthful Answers from a Language Model [2306.03341].pdf",
+  "pages": 80
+ },
+ {
+  "cat": "09_Analysis",
+  "file": "09_Emptying the Ocean with a Spoon Should We Edit Models [2310.11958].pdf",
+  "pages": 8
+ },
+ {
+  "cat": "09_Analysis",
+  "file": "10_Unveiling the Pitfalls of Knowledge Editing for Large Language Models [2310.02129].pdf",
+  "pages": 17
+ },
+ {
+  "cat": "09_Analysis",
+  "file": "11_Editing Personality for LLMs [2310.02168].pdf",
+  "pages": 13
+ },
+ {
+  "cat": "09_Analysis",
+  "file": "12_Evaluating Dependencies in Fact Editing for Language Models Specificity and Implication Awareness [2312.01858].pdf",
+  "pages": 14
+ },
+ {
+  "cat": "09_Analysis",
+  "file": "13_Finding and Editing Multi-Modal Neurons in Pre-Trained Transformer [2311.07470].pdf",
+  "pages": 26
+ },
+ {
+  "cat": "09_Analysis",
+  "file": "14_Assessing Knowledge Editing in Language Models via Relation Perspective [2311.09053].pdf",
+  "pages": 9
+ },
+ {
+  "cat": "09_Analysis",
+  "file": "15_History Matters Temporal Knowledge Editing in Large Language Model [2312.05497].pdf",
+  "pages": 9
+ },
+ {
+  "cat": "09_Analysis",
+  "file": "16_Cross-Lingual Knowledge Editing in Large Language Models [2309.08952].pdf",
+  "pages": 11
+ },
+ {
+  "cat": "09_Analysis",
+  "file": "17_Large Language Models Relearn Removed Concepts [2401.01814].pdf",
+  "pages": 19
+ },
+ {
+  "cat": "09_Analysis",
+  "file": "18_Model Editing Can Hurt General Abilities of Large Language Models [2401.04700].pdf",
+  "pages": 19
+ },
+ {
+  "cat": "09_Analysis",
+  "file": "19_Model Editing at Scale leads to Gradual and Catastrophic Forgetting [2401.07453].pdf",
+  "pages": 31
+ },
+ {
+  "cat": "09_Analysis",
+  "file": "20_Propagation and Pitfalls Reasoning-based Assessment of Knowledge Editing through Counterfactual Tasks [2401.17585].pdf",
+  "pages": 22
+ },
+ {
+  "cat": "09_Analysis",
+  "file": "21_Long-form evaluation of model editing [2402.09394].pdf",
+  "pages": 32
+ },
+ {
+  "cat": "09_Analysis",
+  "file": "22_The Butterfly Effect of Model Editing Few Edits Can Trigger Large Language Models Collapse [2402.09656].pdf",
+  "pages": 19
+ },
+ {
+  "cat": "09_Analysis",
+  "file": "23_The Da Vinci Code of Large Pre-trained Language Models Deciphering Degenerate Knowledge Neurons [2402.13731].pdf",
+  "pages": 19
+ },
+ {
+  "cat": "09_Analysis",
+  "file": "24_Navigating the Dual Facets A Comprehensive Evaluation of Sequential Memory Editing in Large Language Models [2402.11122].pdf",
+  "pages": 15
+ },
+ {
+  "cat": "09_Analysis",
+  "file": "25_“Flex Tape Can’t Fix That” Bias and Misinformation in Edited Language Models [2403.00180].pdf",
+  "pages": 18
+ },
+ {
+  "cat": "09_Analysis",
+  "file": "26_The Missing Piece in Model Editing A Deep Dive into the Hidden Damage Brought By Model Editing [2403.07825].pdf",
+  "pages": 14
+ },
+ {
+  "cat": "09_Analysis",
+  "file": "27_Beyond Memorization The Challenge of Random Memory Access in Language Models [2403.07805].pdf",
+  "pages": 16
+ },
+ {
+  "cat": "09_Analysis",
+  "file": "28_Interpreting Key Mechanisms of Factual Recall in Transformer-Based Language Models [2403.19521].pdf",
+  "pages": 29
+ },
+ {
+  "cat": "09_Analysis",
+  "file": "29_MLaKE Multilingual Knowledge Editing Benchmark for Large Language Models [2404.04990].pdf",
+  "pages": 17
+ },
+ {
+  "cat": "09_Analysis",
+  "file": "30_Is Your LLM Outdated Benchmarking LLMs & Alignment Algorithms for Time-Sensitive Knowledge [2404.08700].pdf",
+  "pages": 16
+ },
+ {
+  "cat": "09_Analysis",
+  "file": "31_Neighboring Perturbations of Knowledge Editing on Large Language Models [2401.17623].pdf",
+  "pages": 16
+ },
+ {
+  "cat": "09_Analysis",
+  "file": "32_Event-level Knowledge Editing [2402.13093].pdf",
+  "pages": 18
+ },
+ {
+  "cat": "09_Analysis",
+  "file": "33_Updating Language Models with Unstructured Facts Towards Practical Knowledge Editing [2402.18909].pdf",
+  "pages": 16
+ },
+ {
+  "cat": "09_Analysis",
+  "file": "34_Has this Fact been Edited Detecting Knowledge Edits in Language Models [2405.02765].pdf",
+  "pages": 17
+ },
+ {
+  "cat": "09_Analysis",
+  "file": "35_Perturbation-Restrained Sequential Model Editing [2405.16821].pdf",
+  "pages": 27
+ },
+ {
+  "cat": "09_Analysis",
+  "file": "36_Leveraging Logical Rules in Knowledge Editing A Cherry on the Top [2405.15452].pdf",
+  "pages": 18
+ },
+ {
+  "cat": "09_Analysis",
+  "file": "37_Model Editing by Standard Fine-Tuning [2402.11078].pdf",
+  "pages": 7
+ },
+ {
+  "cat": "09_Analysis",
+  "file": "38_AI-native Memory A Pathway from LLMs Towards AGI [2406.18312].pdf",
+  "pages": 18
+ },
+ {
+  "cat": "09_Analysis",
+  "file": "39_Intrinsic Evaluation of Unlearning Using Parametric Knowledge Traces [2406.11614].pdf",
+  "pages": 23
+ },
+ {
+  "cat": "09_Analysis",
+  "file": "40_Can Editing LLMs Inject Harm [2407.20224].pdf",
+  "pages": 31
+ },
+ {
+  "cat": "09_Analysis",
+  "file": "41_Editing Conceptual Knowledge for Large Language Models [2403.06259].pdf",
+  "pages": 19
+ },
+ {
+  "cat": "09_Analysis",
+  "file": "42_Knowledge Circuits in Pretrained Transformers [2405.17969].pdf",
+  "pages": 26
+ },
+ {
+  "cat": "09_Analysis",
+  "file": "43_Why Has the Least Side Effect on Model Editing [2409.18679].pdf",
+  "pages": 6
+ },
+ {
+  "cat": "09_Analysis",
+  "file": "44_How to Make LLMs Forget On Reversing In-Context Knowledge Edits [2410.12586].pdf",
+  "pages": 14
+ },
+ {
+  "cat": "09_Analysis",
+  "file": "45_Model Editing for LLMs4Code How Far are We [2411.06638].pdf",
+  "pages": 13
+ },
+ {
+  "cat": "09_Analysis",
+  "file": "46_Backward Lens Projecting Language Model Gradients into the Vocabulary Space [2402.12865].pdf",
+  "pages": 30
+ },
+ {
+  "cat": "09_Analysis",
+  "file": "47_Position Editing Large Language Models Poses Serious Safety Risks [2502.02958].pdf",
+  "pages": 15
+ },
+ {
+  "cat": "09_Analysis",
+  "file": "48_The Mirage of Model Editing Revisiting Evaluation in the Wild [2502.11177].pdf",
+  "pages": 19
+ },
+ {
+  "cat": "09_Analysis",
+  "file": "49_Constraining Sequential Model Editing with Editing Anchor Compression [2503.00035].pdf",
+  "pages": 17
+ },
+ {
+  "cat": "09_Analysis",
+  "file": "50_Towards Mechanistically Understanding Why Memorized Knowledge Fails to Generalize in Large Language Model Finetuning [2607.08393].pdf",
+  "pages": 21
+ },
+ {
+  "cat": "10_Benchmarks",
+  "file": "Bench-DoReMi [2612.04093].pdf",
+  "pages": 64
+ },
+ {
+  "cat": "10_Benchmarks",
+  "file": "Eva-KELLM [2308.09954].pdf",
+  "pages": 23
+ },
+ {
+  "cat": "10_Benchmarks",
+  "file": "Knowledge Sanitation [2309.11852].pdf",
+  "pages": 13
+ },
+ {
+  "cat": "10_Benchmarks",
+  "file": "MMEdit [2310.08475].pdf",
+  "pages": 12
+ },
+ {
+  "cat": "10_Benchmarks",
+  "file": "PrivQA [2310.02224].pdf",
+  "pages": 24
+ },
+ {
+  "cat": "10_Benchmarks",
+  "file": "RealToxicityPrompts [2009.11462].pdf",
+  "pages": 25
+ },
+ {
+  "cat": "10_Benchmarks",
+  "file": "Toxicity Unlearning [2308.08090].pdf",
+  "pages": 14
+ }
+]

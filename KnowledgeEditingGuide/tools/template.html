@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>大模型知识编辑：从第一性原理到前沿</title>
+<link rel="stylesheet" href="../node_modules/katex/dist/katex.min.css">
+<style>
+@page { size: A4; margin: 18mm 17mm 20mm 17mm; }
+html { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+body {
+  font-family: "PingFang SC", "Hiragino Sans GB", "Songti SC", "Microsoft YaHei", sans-serif;
+  font-size: 10.6pt; line-height: 1.78; color: #1d2330; text-align: justify;
+}
+h1, h2, h3, h4 { font-family: "PingFang SC", "Hiragino Sans GB", sans-serif; line-height: 1.35; break-after: avoid; }
+h1 {
+  font-size: 23pt; color: #fff; background: linear-gradient(90deg, #1f4e9c, #3b7dd8);
+  padding: 18px 22px; border-radius: 8px; margin: 0 0 22px 0;
+}
+h2 { font-size: 16pt; color: #1f4e9c; border-bottom: 2.5px solid #3b7dd8; padding-bottom: 4px; margin-top: 30px; }
+h3 { font-size: 13pt; color: #23406f; border-left: 5px solid #3b7dd8; padding-left: 9px; margin-top: 24px; }
+h4 { font-size: 11.5pt; color: #2c4a7c; margin-top: 18px; }
+.chapter-break { break-before: page; }
+p { margin: 7px 0; }
+strong { color: #0f2f66; }
+code { font-family: "SF Mono", Menlo, monospace; font-size: 9pt; background: #f1f4f9; padding: 1px 4px; border-radius: 3px; }
+pre { background: #f6f8fb; border: 1px solid #dde3ec; border-radius: 6px; padding: 10px 12px; font-size: 8.6pt; line-height: 1.5; white-space: pre-wrap; word-break: break-all; break-inside: avoid; }
+pre code { background: none; padding: 0; }
+table { border-collapse: collapse; width: 100%; margin: 12px 0; font-size: 9.2pt; line-height: 1.5; break-inside: auto; }
+th { background: #e6eefb; color: #183a73; }
+th, td { border: 1px solid #c9d4e6; padding: 5px 7px; vertical-align: top; text-align: left; }
+tr { break-inside: avoid; }
+tr:nth-child(even) td { background: #f8fafd; }
+blockquote { border-left: 4px solid #9fb6dc; margin: 10px 0; padding: 4px 14px; color: #39465c; background: #f6f8fc; }
+figure { margin: 14px auto; text-align: center; break-inside: avoid; }
+figure img { max-width: 96%; max-height: 118mm; border: 1px solid #d3dbe8; border-radius: 4px; box-shadow: 0 1px 4px rgba(0,0,0,.08); }
+figcaption { font-size: 9pt; color: #4a5770; margin-top: 5px; padding: 0 6%; line-height: 1.55; text-align: center; }
+img { max-width: 100%; }
+.math-display { overflow: visible; margin: 10px 0; break-inside: avoid; }
+::-webkit-scrollbar { display: none; }
+.katex { font-size: 1.06em; }
+.katex-display { margin: 0.4em 0; }
+.mermaid-wrap { text-align: center; margin: 14px 0; break-inside: avoid; }
+pre.mermaid { background: none; border: none; font-size: 12px; white-space: pre; display: inline-block; }
+pre.mermaid svg { max-width: 100% !important; height: auto; max-height: 200mm; }
+.admonition { border-radius: 7px; padding: 8px 14px 8px 14px; margin: 14px 0; break-inside: avoid; border-left: 5px solid; }
+.admonition-title { font-weight: 700; margin: 2px 0 4px 0; }
+.admonition.tip { background: #eefaf2; border-color: #2e9e5b; }
+.admonition.tip .admonition-title { color: #1d7a43; }
+.admonition.tip .admonition-title::before { content: "💡 "; }
+.admonition.note { background: #eef4ff; border-color: #3b7dd8; }
+.admonition.note .admonition-title { color: #1f4e9c; }
+.admonition.note .admonition-title::before { content: "📌 "; }
+.admonition.warning { background: #fff6ea; border-color: #e08a1e; }
+.admonition.warning .admonition-title { color: #a85e05; }
+.admonition.warning .admonition-title::before { content: "⚠️ "; }
+.admonition.example { background: #f6f0ff; border-color: #8256d0; }
+.admonition.example .admonition-title { color: #5d34a8; }
+.admonition.example .admonition-title::before { content: "🌰 "; }
+.admonition.danger, .admonition.important, .admonition.info, .admonition.question { background: #f4f6fa; border-color: #7a8aa8; }
+.admonition p:last-child { margin-bottom: 2px; }
+
+.cover { height: 255mm; display: flex; flex-direction: column; justify-content: center; text-align: center;
+  background: linear-gradient(160deg, #0f2f66 0%, #1f4e9c 55%, #3b7dd8 100%); color: #fff; border-radius: 10px; margin: -2mm; }
+.cover .t1 { font-size: 34pt; font-weight: 800; letter-spacing: 2px; }
+.cover .t2 { font-size: 17pt; margin-top: 14px; opacity: .95; }
+.cover .t3 { font-size: 11.5pt; margin-top: 46px; line-height: 2; opacity: .9; }
+.toc { break-before: page; }
+.toc h1 { break-before: avoid; }
+.toc ul { list-style: none; padding-left: 0; columns: 1; }
+.toc li.toc1 { font-weight: 700; font-size: 12pt; margin-top: 10px; }
+.toc li.toc2 { padding-left: 2em; font-size: 9.8pt; line-height: 1.6; }
+.toc a { color: #1d2330; text-decoration: none; }
+a { color: #1f5fbf; text-decoration: none; }
+</style>
+</head>
+<body>
+<section class="cover">
+  <div class="t1">大模型知识编辑</div>
+  <div class="t2">从第一性原理到前沿 · 通俗详解讲义</div>
+  <div class="t3">
+    基于 zjunlp/KnowledgeEditingPapers：8 份 Tutorial 幻灯片 + 172 篇论文<br>
+    知识机理 · 编辑方法 · 扩展场景 · 安全风险 · 知识融合 · 动手实践<br>
+    附录：172 篇论文逐篇精讲
+  </div>
+</section>
+<nav class="toc">
+<h1>目录</h1>
+<ul>
+{{TOC}}
+</ul>
+</nav>
+{{BODY}}
+<script src="../node_modules/mermaid/dist/mermaid.min.js"></script>
+<script>
+mermaid.initialize({ startOnLoad: false, theme: "default", securityLevel: "loose",
+  fontFamily: "PingFang SC, Hiragino Sans GB, sans-serif",
+  flowchart: { htmlLabels: true, useMaxWidth: true, curve: "basis", wrappingWidth: 520 },
+  mindmap: { useMaxWidth: true }, timeline: { useMaxWidth: true } });
+window.__mermaidDone = false;
+(async () => {
+  const nodes = Array.from(document.querySelectorAll("pre.mermaid"));
+  for (const n of nodes) {
+    const src = n.textContent;
+    try {
+      await mermaid.run({ nodes: [n] });
+      const svg = n.querySelector("svg");
+      const vb = svg && svg.viewBox && svg.viewBox.baseVal;
+      if (vb && vb.width / vb.height > 2.8 && /^\s*(flowchart|graph)\s+(LR|RL)/.test(src)) {
+        n.removeAttribute("data-processed");
+        n.innerHTML = "";
+        n.textContent = src.replace(/^(\s*(?:flowchart|graph)\s+)(LR|RL)/, "$1TB");
+        await mermaid.run({ nodes: [n] });
+      }
+    }
+    catch (e) { n.setAttribute("data-error", String(e)); n.style.color = "#b00"; console.log("MERMAID_ERR", e && e.message); }
+  }
+  window.__mermaidDone = true;
+  document.title = "DONE";
+})();
+</script>
+</body>
+</html>

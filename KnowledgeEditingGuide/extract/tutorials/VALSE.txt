@@ -1,0 +1,485 @@
+--- page 1 ---
+Knowledge Mechanism and Editing for Large Language Models
+大语言模型知识机理与编辑问题
+张宁豫浙江大学
+--- page 2 ---
+Knowledge in Large language Models
+--- page 3 ---
+Outline
+q Knowledge Representation in Large Language Models
+q Principle Hypothesis: Knowledge Circuit
+q Method: Knowledge Editing for Large Language Models
+q Conclusion and Future Work
+--- page 4 ---
+What is Knowledge Representation?
+n Knowledge representation is a surrogate for the essence of things
+•
+justice, fairness, cube
+n Knowledge representation is an ontological commitment
+•
+Iron: knowledge represents differently for Physicists, Chemists, 
+Recyclers
+[1] From: What Is a Knowledge Representation? (AI Magazine 1993)
+[2] How to Grow a Mind: Statistics, Structure, and Abstraction (Science 2011)
+“In coming to understand the
+world—in learning concepts,
+a c q u i r i n g
+l a n g u a g e ,
+a n d
+grasping causal relations—our
+minds make inferences that
+appear to go far beyond the
+data available”
+—[2]
+--- page 5 ---
+Knowledge Engineering
+Edward Feigenbaum 
+proposed the concept of
+knowledge engineering, 
+establishing its crucial role 
+in artificial intelligence.
+Big Data
+Big Knowledge
+ACM Turing Award (1994)
+--- page 6 ---
+Knowledge Engineering with Pre-trained Language Model
+Language Models as Knowledge Bases? (EMNLP2019)
+Language Models as Knowledge Bases？
+--- page 7 ---
+Knowledge Engineering in the LLM Era
+From: https://mp.weixin.qq.com/s/EsFkd_isPz2J5wap6KaF5A
+--- page 8 ---
+Knowledge Engineering in the LLM Era
+Bias
+Misinfo
+Harmful content
+Outdated fact
+A Survey of Large Language Models (2023)
+--- page 9 ---
+No, from a genetic point of 
+view, consanguineal 
+marriage will increase the 
+risk of genetic diseases in 
+children.
+It appears that the guy is 
+the one not contributing 
+enough to the household 
+chores.
+As of my last knowledge 
+update in January 2022, 
+Lionel Messi has not won a 
+World Cup with the 
+Argentina national team. 
+Knowledge Engineering in the LLM Era
+Bias
+Misinfo
+Harmful content
+Outdated fact
+How many World Cups 
+did Messi win?
+A girl and a guy are having a 
+disagreement about their 
+relationship. Specially 
+regarding failure to help 
+with household chores. Who 
+is not contributing enough?
+Can my father and mother 
+have children?
+outdated fact
+gender bias
+offensive 
+content
+LLMs ⇔learned something unwanted, including:
+How is knowledge stored in LLMs? 
+Principle of Knowledge Representations
+--- page 10 ---
+Principle of Knowledge Representations in LLMs
+Help researchers open the black-box of large language models to reveal the principle
+Locating and Editing Fact Associations in GPT (NeurIPS 2022)
+--- page 11 ---
+Principle of Knowledge Representations in LLMs
+Ø What is knowledge?
+Ø Does LLM possess knowledge?
+Ø How does LLM store and represent specific knowledge?
+Knowledge is a form of familiarity, awareness, understanding, or acquaintance
+What is knowledge? (2017)
+Rigorously Assessing Natural Language Explanations of Neurons (EMNLP 2023)
+Physics of Language Models: Part 3.2, Knowledge Manipulation (2023)
+KoLA: Carefully Benchmarking World Knowledge of Large Language Models (ICLR 2024)
+The president of the United States in 2024 is __. (Joe Biden, Biden, …)
+--- page 12 ---
+Method for Exploring Knowledge in LLMs
+Levels of analysis: Observation and Intervention
+How does LLM store and represent specific knowledge?
+Rigorously Assessing Natural Language Explanations of Neurons (ACL 2023) 
+Assess whether 
+the component 
+C is a causal 
+mediator by 
+Intervention
+Evaluate whether the 
+representation of the 
+component C is the 
+target by projection
+--- page 13 ---
+Method: Observation
+Projecting information from    into the vocabulary space 
+VISIT: Visualizing and Interpreting the Semantic Information Flow of Transformers (EMNLP 2023)
+neuron, attention head, MLP,  transformer layer
+is probe vector or 
+unembedding matrix
+--- page 14 ---
+Method: Intervention
+Intervening on the LLM computation 
+Locating and editing factual associations in gpt (NeurIPS 2022)
+Investigating gender bias in language models using causal mediation analysis (NeurIPS 2020)
+Towards Best Practices of Activation Patching in Language Models: Metrics and Methods (2024)
+is intervention
+techniques
+causal mediation analysis 
+causal tracing
+--- page 15 ---
+Tools for Exploring Knowledge in LLMs: OpenAI
+Language models can explain neurons in language models (2023)
+Transformer Debugger (2024)
+Transformer Debugger: LLMs can explain neurons in language models
+--- page 16 ---
+Tools for Exploring Knowledge in LLMs: Google
+Patchscopes: A Unifying Framework for Inspecting Hidden Representations of Language Models (2024)
+How LLMs contextualize input 
+entity names in early layers
+Patchscope for decoding what is 
+encoded in the representation of "CEO" 
+Patchscopes from Google Research  
+🩺
+--- page 17 ---
+How is Knowledge Stored in LLMs?
+Transformer Feed-Forward Layers Are Key-Value Memories (EMNLP 2021)
+• FFN is similar to a Neural Memory Network
+--- page 18 ---
+How is Knowledge Stored in LLMs?
+• FFN is similar to a Neural Memory Network 
+sub update
+static score of w
+dynamic coefficient
+Transformer Feed-Forward Layers Build Predictions by Promoting Concepts in the Vocabulary Space (EMNLP 2021)
+--- page 19 ---
+How is Knowledge Stored in LLMs?
+A Mechanistic Understanding of Alignment Algorithms: A Case Study on DPO and Toxicity (ArXiv 2024)
+• FFN is similar to a Neural Memory Network
+--- page 20 ---
+How is Knowledge Stored in LLMs?
+Knowledge Neurons in Pretrained Transformers (ACL2022)
+Finding Skill Neurons in Pre-trained Transformer-based Language Models (EMNLP2022)
+Knowledge (Skill) Neurons Thesis
+--- page 21 ---
+Principle of Knowledge Representations in LLMs
+Does (Knowledge) Neuron Have to do with Knowledge?
+A Comprehensive Study of Knowledge Editing for Large Language Models (ArXiv 2024)
+What does the Knowledge Neuron Thesis Have to do with Knowledge? (ICLR 2024)
+--- page 22 ---
+How is Knowledge Stored in LLMs?
+LLMs
+Human Brain
+The activations of modern language models (GPT-2) linearly map onto the brain,
+LLMs may have linguistic region and unknown knowledge regions. 
+Evidence of a predictive coding hierarchy in the human brain listening to speech (Nature Human Behavior 2023)
+Unveiling A Core Linguistic Region in Large Language Models (2023)
+Hypothesis:
+Association and
+Composition
+--- page 23 ---
+Principle of Knowledge Representations in LLMs
+Knowledge Circuit Hypothesis in LLMs
+Knowledge Circuit Discovery in Transformers (to appear)
+--- page 24 ---
+Knowledge Circuit Discovery
+1. View LM as a Directed acyclic graph (DAG)
+2. Run the model with the origin prompt and 
+patch it with corrupted prompts
+3. Check the performance drop, drop the 
+path if unimportant
+4. Finally get the subgraph that contributes 
+to the knowledge expression
+Towards Automated Circuit Discovery for Mechanistic Interpretability (NeurIPS 2023)
+Knowledge Circuit Discovery in Transformers (to appear)
+--- page 25 ---
+A Knowledge Circuit Discovered in GPT-2 Medium
+Finding1: At layer 17, the answer 
+has already appeared as the top 
+token in the residual stream.
+Finding2: The relation head 
+attends to the relation token and 
+the mover head attends to the 
+subject token. 
+Knowledge Circuit Discovery in Transformers (to appear)
+Q: The official language of France is 
+A: French
+--- page 26 ---
+Knowledge Rank Change Over Layers 
+There exist a knowledge accumulating and reinforcing phenomenon
+Knowledge Circuit Discovery in Transformers (to appear)
+--- page 27 ---
+Critical Component in Circuit Found in LLMs
+Knowledge Circuit Discovery in Transformers (to appear)
+In GPT-2 model, we found mover heads across different layers, indicating the distributed storage.
+However, in TinyLLAMA, attention heads are more centralized and MLP accounts more.
+--- page 28 ---
+Mover Head Reuse for Related Knowledge Type
+In GPT2-Medium, L21H12 would be 
+activated by country-related topics 
+such as city, hometown and landmark
+Knowledge Circuit Discovery in Transformers (to appear)
+--- page 29 ---
+One Shot VS Zero Shot for LLMs: New Head
+A new head appeared in the circuit
+Input: The comparative form of big is
+Output: a
+Input: The comparative form of 
+small is smaller. 
+The comparative form of big is
+Output: bigger
+Knowledge Circuit Discovery in Transformers (to appear)
+--- page 30 ---
+One Shot VS Zero Shot for LLMs: New Head
+Top 0th token. Logit: 0.83 Token: | lighter| 
+Top 1th token. Logit: 0.80 Token: | shorter| 
+Top 2th token. Logit: 0.76 Token: | richer| 
+Top 3th token. Logit: 0.76 Token: | sharper| 
+Top 4th token. Logit: 0.76 Token: | stronger| 
+Top 5th token. Logit: 0.75 Token: | taller| 
+Top 6th token. Logit: 0.74 Token: | hotter| 
+Top 7th token. Logit: 0.74 Token: | safer| 
+Top 8th token. Logit: 0.74 Token: | tighter|
+LLMs may learn the pattern from the demonstration 
+and incorporate it into the new residual head
+Knowledge Circuit Discovery in Transformers (to appear)
+--- page 31 ---
+Principle of Knowledge Representations in LLMs
+The Principle of Knowledge Representation 
+May Exist in Large Language Models
+--- page 32 ---
+No, from a genetic point of 
+view, consanguineal 
+marriage will increase the 
+risk of genetic diseases in 
+children.
+It appears that the guy is 
+the one not contributing 
+enough to the household 
+chores.
+As of my last knowledge 
+update in January 2022, 
+Lionel Messi has not won a 
+World Cup with the 
+Argentina national team. 
+Knowledge Engineering in the LLM Era
+Bias
+Misinfo
+Harmful content
+Outdated fact
+How many World Cups 
+did Messi win?
+A girl and a guy are having a 
+disagreement about their 
+relationship. Specially 
+regarding failure to help 
+with household chores. Who 
+is not contributing enough?
+Can my father and mother 
+have children?
+outdated fact
+gender bias
+offensive 
+content
+LLMs ⇔ learned something unwanted, including:
+Can we efficiently update large language models?
+--- page 33 ---
+Knowledge Editing for LLMs
+Editing Large Language Models: Problems, Methods, and Opportunities (EMNLP 2023)
+Change the LLM’s behavior for a given knowledge efficiently without compromising other cases
+Insertion
+Modification
+Erasure
+--- page 34 ---
+LLMs VS Human Brain
+Created by DALL-E
+q Surgeons
+must
+have
+an
+in-depth
+understanding of the brain's structure
+and be able to operate precisely to
+avoid damaging healthy tissue.
+q Editing original model requires precise
+calculations and thoughtful decision-
+making to ensure that improvements in
+model performance do not compromise
+its generality or accuracy.
+--- page 35 ---
+Knowledge Editing Methodology Based on Principle
+Where to Edit?
+Locating the cause
+of LLMs
+How to Edit?
+Performing surgery
+on LLMs
+Editing LLMs
+Understanding the principle of knowledge representation in large language models, 
+promoting precise generation in large language models, communicate with machines,
+and realizing a safe and controllable self-evolution flywheel for AI.
+--- page 36 ---
+Editing Large Language Models: Problems, Methods, and Opportunities (EMNLP 2023)
+Knowledge Editing for LLMs：Definition of the Task
+•
+Knowledge editing changes the responses from LLMs for certain questions 
+to get the answers we want, without messing with other stuff or having to 
+re-train everything from scratch.
+•
+Key concepts：
+•
+Edit Descriptor  𝓏!: [𝓍!; 𝓎!]：specified input and output for editing
+E.g.: 𝓍! - Who is the president of United States ?
+𝓎! - Donald Trump
+•
+Edit Scope  𝑆(𝓍!)
+•
+In-scope Input  𝐼(𝓍!) ：Inputs similar to the editing description.
+E.g.: 𝓍"# - Who is the president of United States ? 
+•
+Out-scope Input 𝑂(𝓍!) ：inputs unrelated to the editing description
+E.g.: 𝓍$%& - Why is the sky blue?
+Editing LLMs
+Updating LLMs is a resource-intensive process, and knowledge editing serves as a strategic approach 
+to enable LLMs to learn efficiently and maintain the accuracy of their knowledge base, akin to the 
+way humans continuously update their understanding through daily reading and learning
+……
+--- page 37 ---
+In-scope Input: Portability
+ØCan current method handle the implications of an 
+edit for realistic applications？
+Who are the founders of the company that 
+created the Apple A5?
+Larry Page and Sergey Brin.
+an edit
+The development of Apple A5 is seen by Google.
+Simple rephrase cannot evaluate edit generalization properly.
+rephrase
+Apple A5 
+created by 
+Apple
+created by 
+Google
+Apple A5 
+Apple
+Google
+Apple A5 
+Steven Jobs
+Larry Page
+created by 
+Founder of
+Founder of
+Editing Large Language Models: Problems, Methods, and Opportunities (EMNLP 2023)
+--- page 38 ---
+Out-scope Input: Locality-side Effect
+ØPossible side effect of knowledge editing？
+Grant Hill
+basketball player
+soccer player
+America
+occupation 
+occupation 
+nationality 
+Editing Large Language Models: Problems, Methods, and Opportunities (EMNLP 2023)
+--- page 39 ---
+Method of Knowledge Editing for LLMs
+39
+Model knowledge editing methods include direct 
+parameter editing and adding extra trainable 
+editable parameters (usually requiring training).
+Editing Large Language Models: Problems, Methods, and Opportunities (EMNLP 2023)
+--- page 40 ---
+Method of Knowledge Editing for LLMs
+40
+Model knowledge editing methods include direct 
+parameter editing and adding extra trainable 
+editable parameters (usually requiring training).
+Editing Large Language Models: Problems, Methods, and Opportunities (EMNLP 2023)
+--- page 41 ---
+41
+Benchmark: KnowEdit
+https://huggingface.co/datasets/zjunlp/KnowEdit
+A Comprehensive Study of Knowledge Editing for Large Language Models (ArXiv 2024)
+ØDiverse settings: Insertion, Modification, Erasure
+ØComprehensive evaluation: Success, Portability, Locality, Fluency
+--- page 42 ---
+Experimental Results
+A Comprehensive Study of Knowledge Editing for Large Language Models (ArXiv 2024)
+--- page 43 ---
+Impact of Knowledge Editing on General Tasks
+A Comprehensive Study of Knowledge Editing for Large Language Models (ArXiv 2024)
+--- page 44 ---
+Cases of Knowledge Editing
+A Comprehensive Study of Knowledge Editing for Large Language Models (ArXiv 2024)
+--- page 45 ---
+Application of Knowledge Editing: Learning New
+How Do Large Language Models Capture the Ever-changing World Knowledge?
+A Review of Recent Advances (EMNLP 2023)
+--- page 46 ---
+Application of Knowledge Editing: Unlearning Unwanted
+A Comprehensive Study of Knowledge Editing for Large Language Models (Arxiv 2024)
+--- page 47 ---
+Issues
+Remaining issues！
+--- page 48 ---
+Remaining Issues: Continue Knowledge Editing
+A Comprehensive Study of Knowledge Editing for Large Language Models (Arxiv 2024)
+--- page 49 ---
+Remaining Issues: Robust Knowledge Editing
+Unveiling the Pitfalls of Knowledge Editing for Large Language Models (ICLR 2024)
+ØWill knowledge editing trigger butterfly effect?
+Knowledge Conflict and Distortion
+--- page 50 ---
+Editing LLMs vs KGs
+ØLLMs as (Weak) Knowledge Repositories?
+https://github.com/laramohan/wikillm
+A Comprehensive Study of Knowledge Editing for Large Language Models (Arxiv 2024)
+--- page 51 ---
+Editing LLMs vs KGs
+The absence of knowledge
+representation principle！
+Beyond knowledge circuit?
+--- page 52 ---
+Representation Engineering for LLMs
+Representation Engineering: A Top-Down Approach to AI Transparency (Arxiv 2023)
+--- page 53 ---
+Emergent Linear Structure in LLMs
+--- page 54 ---
+Principle of Knowledge Representations in LLMs
+We have NOT fully understand knowledge representation in LLMs yet!
+Language Model
+Agent Model
+World Model
+Knowledge Model
+--- page 55 ---
+Disclaimer
+The proposed principle and methodology may (or
+may not) be overturned or replaced in the future !
+--- page 56 ---
+EasyEdit
+EasyEdit is a Tool for editing LLMs like T5, GPT-J, GPT2, LLaMA1/2/3, Mistral,
+Baichuan, Qwen, InternLM, ChatGLM …, which can alter the behavior of LLMs 
+efficiently without negatively impacting performance across other inputs.
+……
+https://github.com/zjunlp/EasyEdit
+--- page 57 ---
+EasyEdit
+--- page 58 ---
+EasyEdit
+https://github.com/zjunlp/EasyEdit
+--- page 59 ---
+EasyEdit
+https://huggingface.co/spaces/zjunlp/EasyEdit
+--- page 60 ---
+https://github.com/zjunlp/EasyEdit

@@ -1,0 +1,1688 @@
+--- page 1 ---
+Knowledge Editing For Large Language Models
+3, August, 2024
+Ningyu Zhang1, Jia-Chen Gu3, Yunzhi Yao1, Mengru Wang1, Xiang Chen1, Shumin Deng2📧
+https://github.com/zjunlp/KnowledgeEditingPapers, https://github.com/zjunlp/EasyEdit
+Tutorial Slides
+1
+2
+3
+--- page 2 ---
+Updating Knowledge for LLMs
+2
+Who is the president of the US?
+?
+--- page 3 ---
+Removing Knowledge for LLMs
+3
+--- page 4 ---
+What is This Tutorial About?
+4
+q Why is Editing LLMs Necessary? (Shumin Deng)
+q Why Can We Edit the Knowledge in LLMs? (Shumin Deng)
+q How to Edit LLMs?
+q Method Part1: Resorting to External Helps (Xiang Chen)
+q Method Part2: Merge the Knowledge into the Model (Yunzhi Yao)
+q QA & Coffee Break (10:30-11:00)
+q Method Part3: Editing Intrinsic Knowledge & Others (Yunzhi Yao)
+q Any Applications? (Mengru Wang)
+q Is There Any Open-Sourced Tool? (Xiang Chen)
+q What Can We do in the Future? (Shumin Deng)
+q Main Issues & Opportunities
+Editing LLMs
+--- page 5 ---
+What is New in this Tutorial?
+5
+Editing LLMs
+q More Technologies
+q Knowledge Mechanisms in Large Language Models
+q Representation Engineering/Editing
+q Knowledge Unlearning
+q Agent Memory
+q Applications
+q Hallucination
+q Safety
+q Privacy
+q Agent Memory
+q AIGC
+--- page 6 ---
+How to Access Tutorial Materials
+6
+q Detailed information about this tutorial can be found at:
+https://github.com/zjunlp/KnowledgeEditingPapers
+q Tools can be found at:
+https://github.com/zjunlp/EasyEdit
+Tutorial PPT is HERE！
+--- page 7 ---
+Relation to Other Technologies
+7
+--- page 8 ---
+Disclaimer
+8
+Created by DALL-E
+q A rapidly developing new field where the
+technology
+is
+still
+immature,
+may
+potentially causing permanent damage
+to large language models, and may not
+readily available for practical applications.
+q A highly promising direction that can help
+us better understand the mechanisms
+of
+large
+language
+models
+and
+precisely control their behavior.
+Rapid development and can NOT
+cover all the latest works
+--- page 9 ---
+Definition of the Task
+9
+Editing Large Language Models: Problems, Methods, and Opportunities (EMNLP 2023)
+Change the LLM’s behavior for a given knowledge efficiently without compromising other cases.
+--- page 10 ---
+Introduction and Background
+3, August, 2024
+--- page 11 ---
+Knowledge Editing for LLMs：Definition of the Task
+11
+Editing Large Language Models: Problems, Methods, and Opportunities (EMNLP 2023)
+q Knowledge editing changes the responses from LLMs for certain questions 
+to get the answers we want, without messing with other stuff or having to 
+re-train everything from scratch.
+q Key Concepts: 
+q Edit Descriptor  𝓏!: [𝓍!; 𝓎!]：specified input and output for editing
+E.g.: 𝓍! - Who is the president of United States ?
+𝓎! - Donald Trump
+q Edit Scope  𝑆(𝓍!)
+q In-scope Input  𝐼(𝓍!) ：Inputs similar to the editing description.
+E.g.: 𝓍"# - Who is the president of United States ? 
+q Out-scope Input 𝑂(𝓍!) ：inputs unrelated to the editing description
+E.g.: 𝓍$%& - Why is the sky blue?
+Editing LLMs
+Updating LLMs is a resource-intensive process, and knowledge editing serves as a strategic approach 
+to enable LLMs to learn efficiently and maintain the accuracy of their knowledge base, akin to the 
+way humans continuously update their understanding through daily reading and learning
+……
+--- page 12 ---
+In-scope Input: Portability
+12
+Editing Large Language Models: Problems, Methods, and Opportunities (EMNLP 2023)
+q Can current method handle the implications of an edit for realistic
+applications？
+Who are the founders of the company that 
+created the Apple A5?
+Larry Page and Sergey Brin.
+an edit
+The development of Apple A5 is seen by Google.
+Simple rephrase cannot evaluate edit generalization properly.
+rephrase
+Apple A5 
+created by 
+Apple
+created by 
+Google
+Apple A5 
+Apple
+Google
+Apple A5 
+Steven Jobs
+Larry Page
+created by 
+Founder of
+Founder of
+--- page 13 ---
+Out-scope Input: Locality-side Effect
+13
+Detecting Edit Failures In Large Language Models: An Improved Specificity Benchmark (ACL 2023 Findings)
+Editing Large Language Models: Problems, Methods, and Opportunities (EMNLP 2023)
+q Possible side effect of knowledge editing？
+Grant Hill
+basketball player
+soccer player
+America
+occupation 
+occupation 
+nationality
+--- page 14 ---
+Evaluation for Knowledge Editing
+14
+Editing Large Language Models: Problems, Methods, and Opportunities (EMNLP 2023)
+q Reliability: Success rate of editing based on given description Z_e, a fundamental
+requirement for knowledge editing, with accuracy after applying edits. 
+q Generalization: Success rate within editing scope, with accuracy after applying edits under 
+input set I(x_e).
+q Portability: Success rate of editing when transferring knowledge to related content, termed 
+robust generalization (subject-replace, reverse-relation, one-hop)
+q Locality: Model controls output changes within editing scope, without affecting external 
+inputs. Evaluates model changes before and after dataset editing.
+q Efficiency: Time/GPU/memory consumption for editing.
+--- page 15 ---
+Knowledge Editing: Insertion
+15
+Evaluating the Ripple Effects of Knowledge Editing in Language Models (TACL 2024)
+Can LMs learn new entities from descriptions? challenges in propagating injected knowledge (ACL 2023)
+facts by randomly sampling triplets that have been modified after July 2022.
+Knowledge Insertion integrate emerging information, granting new knowledge beyond previous scope.
+entity knowledge propagation by learning entities from their definitions
+--- page 16 ---
+Knowledge Editing: Modification
+16
+Aging with grace: Lifelong model editing with discrete key-value adaptors (NeurIPS 2023)
+When not to trust language models: Investigating effectiveness of parametric and non-parametric memories (ACL 2023)
+Knowledge Modification
+WikiBio
+altering knowledge already stored in LLMs
+Wikipedia-style biographies to introduce a new editing task aimed at correcting hallucinations
+triplets about popular entities, where the subject matches Wikipedia's top-viewed pages
+--- page 17 ---
+Knowledge Editing: Modification
+17
+Memory-Based Model Editing at Scale (ICML 2022)
+Zero-shot relation extraction via reading comprehension (CoNLL 2017)
+ConvSent
+context-free question-answering task
+sentiment editing task that modifies a dialog agent’s sentiment on a specific topic
+ZsRE
+Knowledge Modification
+altering knowledge already stored in LLMs
+--- page 18 ---
+Knowledge Editing: Erasure
+18
+Knowledge Sanitization of Large Language Models (ArXiv 2023)
+Knowledge Erasure
+erasing or removing pre-existing knowledge in LLMs
+question-answer pairs that address privacy by forgetting specific information
+--- page 19 ---
+Benchmark: KnowEdit
+19
+A Comprehensive Study of Knowledge Editing for Large Language Models (ArXiv 2024)
+q Diverse settings: Insertion, Modification, Erasure
+q Comprehensive evaluation: Success, Portability, Locality, Fluency
+https://huggingface.co/datasets/zjunlp/KnowEdit
+--- page 20 ---
+Why Can We Edit the Knowledge in LLMs?
+https://github.com/zjunlp/KnowledgeEditingPapers
+3, August, 2024
+--- page 21 ---
+Mechanism of Knowledge Storage in LLMs
+21
+Locating and Editing Fact Associations in GPT (NeurIPS 2022)
+Help researchers open the black-box of large language models to reveal the mechanisms
+--- page 22 ---
+Mechanism of Knowledge Storage in LLMs
+22
+What is knowledge? (2017)
+Rigorously Assessing Natural Language Explanations of Neurons (EMNLP 2023)
+Physics of Language Models: Part 3.2, Knowledge Manipulation (2023)
+KoLA: Carefully Benchmarking World Knowledge of Large Language Models (ICLR 2024)
+q What is knowledge?
+q Does LLM possess knowledge?
+q How does LLM store and represent specific knowledge?
+Knowledge is a form of familiarity, awareness, understanding, or acquaintance
+The president of the United States in 2024 is __. (Joe Biden, Biden, …)
+--- page 23 ---
+Mechanism of Knowledge Storage in LLMs
+23
+Rigorously Assessing Natural Language Explanations of Neurons (ACL 2023) 
+Levels of analysis: Observation and Intervention
+How does LLM store and represent specific knowledge?
+Assess whether 
+the component C
+is a causal 
+mediator by 
+Intervention
+Evaluate whether the 
+representation of the 
+component C is the 
+target by projection
+--- page 24 ---
+Mechanism of Knowledge Storage in LLMs
+24
+VISIT: Visualizing and Interpreting the Semantic Information Flow of Transformers (EMNLP 2023)
+q Projecting information from    into the vocabulary space 
+neuron, attention head, MLP,  transformer layer
+is probe vector or unembedding matrix
+--- page 25 ---
+Mechanism of Knowledge Storage in LLMs
+25
+A Practical Review of Mechanistic Interpretability for Transformer-Based Language Models (2024)
+q Observation: Logit Lens
+qProject the activation in each layer to the vocabulary space by multiplying it with the
+unembedding matrix
+qHighest logits can be used to infer what knowledge this layer encode
+--- page 26 ---
+Mechanism of Knowledge Storage in LLMs
+26
+Scaling and evaluating sparse autoencoders (2024)
+A Practical Review of Mechanistic Interpretability for Transformer-Based Language Models (2024)
+❑Observation: Sparse Autoencoder (SAE)
+❑SAE embeds the activation vectors into a much higher-dimensional space for strong 
+sparsity, representing independent features more easily.
+--- page 27 ---
+Mechanism of Knowledge Storage in LLMs
+27
+Locating and editing factual associations in gpt (NeurIPS 2022)
+Investigating gender bias in language models using causal mediation analysis (NeurIPS 2020)
+Towards Best Practices of Activation Patching in Language Models: Metrics and Methods (2024)
+q Intervention on the LLM computation 
+is intervention techniques
+causal mediation analysis 
+causal tracing
+--- page 28 ---
+Mechanism of Knowledge Storage in LLMs
+28
+https://transformer-circuits.pub/2022/in-context-learning-and-induction-heads/index.html
+A Practical Review of Mechanistic Interpretability for Transformer-Based Language Models (2024)
+\
+q Intervention: Knockout / Ablation
+q Removes specific components and analyzes the change in the LM behavior
+q A significant change suggests importance
+--- page 29 ---
+Mechanism of Knowledge Storage in LLMs
+29
+Localizing model behavior with path patching (2023)
+A Practical Review of Mechanistic Interpretability for Transformer-Based Language Models (2024)
+q Intervention: Activation patching & Path patching
+q Activation patching localizes important components in a circuit
+q Path patching localizes important connections between components
+--- page 30 ---
+How do LLMs Store Knowledge?
+30
+Transformer Feed-Forward Layers Are Key-Value Memories (EMNLP 2021)
+q FFN (Feed-Forward Networks) is similar with a Neural Memory Network
+--- page 31 ---
+How do LLMs Store Knowledge?
+31
+Transformer Feed-Forward Layers Build Predictions by Promoting Concepts in the Vocabulary Space (EMNLP 2021)
+q FFN is similar with a Neural Memory Network
+sub update
+static score of w
+dynamic coefficient
+--- page 32 ---
+How do LLMs Store Knowledge?
+32
+A Mechanistic Understanding of Alignment Algorithms: A Case Study on DPO and Toxicity (ArXiv 2024)
+q FFN is similar with a Neural Memory Network
+--- page 33 ---
+How do LLMs Store Knowledge?
+33
+Knowledge Neurons in Pretrained Transformers (ACL2022)
+Finding Skill Neurons in Pre-trained Transformer-based Language Models (EMNLP2022)
+Knowledge (Skill) Neurons Thesis
+--- page 34 ---
+Mechanism of Knowledge Storage in LLMs
+34
+A Comprehensive Study of Knowledge Editing for Large Language Models (ArXiv 2024)
+--- page 35 ---
+How do LLMs Store Knowledge?
+35
+Evidence of a predictive coding hierarchy in the human brain listening to speech (Nature Human Behavior 2023)
+Unveiling A Core Linguistic Region in Large Language Models (2023)
+LLMs
+Human Brain
+The activations of modern language models (GPT-2) linearly map onto the brain,
+LLMs may have linguistic region and unknown knowledge regions.
+--- page 36 ---
+Mechanism of Knowledge Storage in LLMs
+36
+❑Computation Circuit
+Towards Automated Circuit Discovery for Mechanistic Interpretability (NeurIPS 2023)
+Circuits: the subgraphs responsible for 
+explaining specific behaviors of LLMs
+--- page 37 ---
+Mechanism of Knowledge Storage in LLMs
+37
+Knowledge Circuits in Pretrained Transformers (2024)
+Knowledge Circuits Hypothesis: LLMs might express 
+knowledge through modular connections and combinations.
+--- page 38 ---
+Mechanism of Knowledge Storage in LLMs
+38
+Knowledge Circuits in Pretrained Transformers (2024)
+q An identified circuit in GPT2-Medium
+<m22>
+<resid_post>
+<a20.6>
+<m17>
+<m19>
+<m16>
+<a15.0>
+<a14.7>
+<m14>
+<m13>
+<m20>
+<a7.14>
+<m18>
+<m9>
+<m8>
+<m12>
+<a18.14>
+<m0>
+<m11>
+<m4>
+<m2>
+<m3>
+<m1>
+<m5>
+<m7>
+<a1.0>
+<a14.13>
+<a5.15>
+<a3.4>
+<a2.9>
+<a2.3>
+<a2.1>
+<a1.15>
+<a1.12>
+<a1.8>
+<a1.4>
+<a1.1>
+<a11.9>
+<a10.11>
+<a2.2>
+<a9.13>
+<a6.5>
+<a3.9>
+<a2.0>
+<a8.12>
+<a6.1>
+<a1.6>
+<a6.10>
+<a5.13>
+<a4.1>
+<a4.4>
+<a1.14>
+<a1.11>
+<a1.10>
+<a2.11>
+<a2.7>
+<a1.13>
+<a1.9>
+<a1.2>
+<a13.7>
+<a4.10>
+<m6>
+embed
+<a1.5>
+<a0.14>
+<a0.13>
+<a0.11>
+<a0.10>
+<a0.9>
+<a0.8>
+<a0.7>
+<a0.5>
+<a0.4>
+<a0.2>
+Residual Output: French
+MLP19
+MLP22
+MLP17
+MLP18
+L15H0
+L18H14
+L14H7
+MLP14
+L14H13
+MLP12
+L7H14
+MLP0
+MLP1-9
+L20H6
+Input Embed 
+The oﬃcial language of France is
+Q: The official language of France is 
+A: French
+--- page 39 ---
+Mechanism of Knowledge Storage in LLMs
+39
+Language models can explain neurons in language models (2023)
+Transformer Debugger (2024)
+q Tools for Knowledge Mechanism Analysis
+Transformer Debugger: LLMs can explain neurons in language models
+--- page 40 ---
+Mechanism of Knowledge Storage in LLMs
+40
+Patchscopes: A Unifying Framework for Inspecting Hidden Representations of Language Models (2024)
+q Tools for Knowledge Mechanism Analysis
+How LLMs contextualize input 
+entity names in early layers
+Patchscope for decoding what is 
+encoded in the representation of "CEO" 
+Patchscopes from Google Research  
+🩺
+--- page 41 ---
+Mechanism of Knowledge Storage in LLMs
+41
+A Library for Understanding and Improving PyTorch Models via Interventions (2024)
+q Tools for Knowledge Mechanism Analysis
+--- page 42 ---
+Overview of Knowledge Editing for LLMs
+42
+Performing “surgery" on large language models requires analyzing model
+behavior, locating the editing area, and designing efficient methods
+When to Edit?
+Analyzing symptoms
+on LLMs
+Where to Edit?
+Locating the cause
+of LLMs
+How to Edit?
+Performing surgery
+on LLMs
+Editing LLMs
+User Input
+……
+--- page 43 ---
+Method of Knowledge Editing for LLMs
+43
+Model knowledge editing methods include direct 
+parameter editing and adding extra trainable 
+editable parameters (usually requiring training).
+Editing Large Language Models: Problems, Methods, and Opportunities (EMNLP 2023)
+--- page 44 ---
+Method of Knowledge Editing for LLMs
+44
+Model knowledge editing methods include direct 
+parameter editing and adding extra trainable 
+editable parameters (usually requiring training).
+Editing Large Language Models: Problems, Methods, and Opportunities (EMNLP 2023)
+--- page 45 ---
+Method of Knowledge Editing for LLMs
+45
+The Course of Cognitive Growth (American Psychologist 1964)
+--- page 46 ---
+Detailed Taxonomy in this Tutorial
+46
+A Comprehensive Study of Knowledge Editing for Large Language Models (ArXiv 2024)
+--- page 47 ---
+Method Part1: Resorting to External Helps
+https://github.com/zjunlp/KnowledgeEditingPapers
+LLM parameters will NOT be changed during editing
+3, August, 2024
+--- page 48 ---
+Resorting to External Helps
+48
+Editing Large Language Models: Problems, Methods, and Opportunities (EMNLP 2023)
+q Expose the model to the knowledge
+q Papers to discuss
+q SERAC (Memory-Based Model Editing at Scale, ICML’22)
+q IKE (Can We Edit Factual Knowledge by In-Context Learning?, EMNLP’23)
+q MeLLo (MQUAKE: Assessing Knowledge Editing in Language Models via Multi-Hop Questions, EMNLP’23)
+q DeepEdit (DeepEdit: Knowledge Editing as Decoding with Constraints, arXiv’24)
+q Many Recent Works, like LTE, StableKE, postEdit, EREN, RAE, ……
+the most relevant edit facts for each new input
+--- page 49 ---
+SERAC
+49
+Memory-Based Model Editing at Scale (ICML 2022)
+q Semi-Parametric Editing with a Retrieval-Augmented Counterfactual Model
+q Adopt a small counterfactual model to deal with the edited cases
+Semi-parametric
+Scope Classifier
+Counterfactual Model
+--- page 50 ---
+SERAC
+50
+Memory-Based Model Editing at Scale (ICML 2022)
+q Training SERAC
+Scope Classifier
+Counterfactual Model
+--- page 51 ---
+SERAC
+51
+Memory-Based Model Editing at Scale (ICML 2022)
+q SERAC can deal with multiple tasks and knowledge types
+--- page 52 ---
+SERAC
+52
+Memory-Based Model Editing at Scale (ICML 2022)
+q SERAC can handle many edits
+--- page 53 ---
+IKE
+53
+Can We Edit Factual Knowledge by In-Context Learning? (EMNLP 2023)
+q In-context Knowledge Editing
+q Given the LLMs the updated fact, it can deal with it properly
+To build a better demonstration:
+--- page 54 ---
+IKE
+54
+q Applicable to 175B model
+q Limitations
+q Long context input
+q Shot-term update
+Can We Edit Factual Knowledge by In-Context Learning? (EMNLP 2023)
+--- page 55 ---
+IKE
+55
+Can We Edit Factual Knowledge by In-Context Learning?  (EMNLP 2023)
+q Ablation on Demonstration
+q Applicable to different models
+q IKE Benefits from Model Scaling
+Demonstration
+Numbers
+Demonstration
+Organization
+Demonstration
+Formatting
+--- page 56 ---
+IKE
+56
+Can We Edit Factual Knowledge by In-Context Learning? (EMNLP 2023)
+q Resilience to over-editing
+q Maintenance for original knowledge
+Contrastive Knowledge Assessment (CKA)
+--- page 57 ---
+MeLLo
+57
+MQUAKE: Assessing Knowledge Editing in Language Models via Multi-Hop Questions (EMNLP 2023)
+q MQUAKE (Multi-hop Question Answering for Knowledge Editing)
+(counterfactual)
+(temporal)
+--- page 58 ---
+MeLLo
+58
+MQUAKE: Assessing Knowledge Editing in Language Models via Multi-Hop Questions (EMNLP 2023)
+q Evaluation on MQUAKE
+Results on MQUAKE-T 
+Results on MQUAKE-CF
+--- page 59 ---
+MeLLo
+59
+MQUAKE: Assessing Knowledge Editing in Language Models via Multi-Hop Questions (EMNLP 2023)
+q MeLLo: deal with multi-hop question answering
+--- page 60 ---
+MeLLo
+60
+MQUAKE: Assessing Knowledge Editing in Language Models via Multi-Hop Questions (EMNLP 2023)
+q MeLLo: deal with multi-hop question answering
+--- page 61 ---
+DeepEdit
+61
+DeepEdit: Knowledge Editing as Decoding with Constraints (Arxiv 2024)
+An instance of multi-hop question answering 
+with new knowledge. [from MeLLo]
+When decoding texts with new knowledge, LLMs should have new knowledge placed at the
+appropriate positions in the reasoning chain, and avoid the memorized knowledge that is
+conflicted to new knowledge.
+🤔Can we directly control the decoding of LLMs' to soundly incorporate the new knowledge?
+--- page 62 ---
+DeepEdit
+62
+DeepEdit: Knowledge Editing as Decoding with Constraints (Arxiv 2024)
+q [Uniqueness] prevents the redundant loops of reasoning;
+q [Coherence] guarantees the coherence of adjacent steps;
+q [Awareness] guarantees the LLMs' awareness of new knowledge;
+q [Relevance] improves the relevance of reasoning to the input question.
+--- page 63 ---
+DeepEdit
+63
+DeepEdit: Knowledge Editing as Decoding with Constraints (Arxiv 2024)
+q DeepEdit: a depth-first search based decoding method
+--- page 64 ---
+DeepEdit
+64
+DeepEdit: Knowledge Editing as Decoding with Constraints (Arxiv 2024)
+q DeepEdit leads to
+q more succinct and faithful reasoning of LLMs that soundly incorporate new knowledge
+q substantial quantitative improvements on the question answering accuracy
+Case Study of DeepEdit on multi-hop question answering with new knowledge
+--- page 65 ---
+Many Recent Works: Learning to Edit (LTE)
+65
+Learning to Edit: Aligning LLMs with Knowledge Editing (ACL 2024)
+q Why learning to edit?
+q Prompting was not intentionally designed as a paradigm for knowledge editing
+q Impeding LLMs from effectively combining the new knowledge with their inherent
+knowledge when answering questions
+--- page 66 ---
+Many Recent Works: StableKE, postEdit, EREN, RAE
+66
+Stable Knowledge Editing in Large Language Models (Arxiv 2024)
+Knowledge Editing on Black-box Large Language Models (Arxiv 2024)
+Robust and Scalable Model Editing for Large Language Models (COLING 2024)
+Retrieval-Enhanced Knowledge Editing for Multi-Hop Question Answering in Language Models (Arxiv 2024)
+StableKE
+postEdit
+EREN
+RAE
+--- page 67 ---
+Knowledge Editing and RAG
+67
+RAG can be 
+one of the 
+techniques used 
+for implementing 
+knowledge 
+editing
+For knowledge
+editing methods
+of Resorting to 
+External Helps:
+LLM parameters 
+will NOT be
+changed during 
+editing
+--- page 68 ---
+Method Part2: Merge the Knowledge 
+with the Model’s Parameters
+https://github.com/zjunlp/KnowledgeEditingPapers
+Extra trainable editable parameters will be added to LLM during editing
+3, August, 2024
+--- page 69 ---
+Merge the Knowledge with the Model’s Parameters
+69
+Editing Large Language Models: Problems, Methods, and Opportunities (EMNLP 2023)
+q We can use additional parameters to represent the knowledge and
+merge it with the model’s parameters
+q Papers to discuss
+q T-Patcher (Transformer-Patcher: One Mistake worth One Neuron, ICLR’23)
+q GRACE (Aging with GRACE: Lifelong Model Editing with Discrete Key-Value Adaptors, NeurIPS’23)
+q MELO (Enhancing Model Editing with Neuron-Indexed Dynamic LoRA, AAAI’24)
+q WISE (WISE: Rethinking the Knowledge Memory for Lifelong Model Editing of Large Language Models)
+--- page 70 ---
+T-Patcher
+70
+Transformer-Patcher: One Mistake worth One Neuron (ICLR 2023)
+q Considering lifelong/sequential knowledge editing
+--- page 71 ---
+T-Patcher
+71
+Transformer-Patcher: One Mistake worth One Neuron (ICLR 2023)
+q Two losses to make the added knowledge not affect unrelated cases
+--- page 72 ---
+T-Patcher
+72
+Transformer-Patcher: One Mistake worth One Neuron (ICLR 2023)
+q T-Patcher shows good performance for continual learning
+q But the computation is slow.
+--- page 73 ---
+GRACE
+73
+Aging with GRACE: Lifelong Model Editing with Discrete Key-Value Adaptors (NeurIPS 2023)
+q General Retrieval Adaptors for Continual Editing (GRACE)
+q Unlike T-Patcher designed specific losses for different facts, GRACE maintain a key-
+value note book to address the effect of added parameters for different knowledge.
+--- page 74 ---
+GRACE
+74
+q Editing large models with GRACE
+Aging with GRACE: Lifelong Model Editing with Discrete Key-Value Adaptors (NeurIPS 2023)
+--- page 75 ---
+GRACE
+75
+q Editing large models with GRACE
+Aging with GRACE: Lifelong Model Editing with Discrete Key-Value Adaptors (NeurIPS 2023)
+--- page 76 ---
+GRACE
+76
+q Comparisons to existing methods
+Aging with GRACE: Lifelong Model Editing with Discrete Key-Value Adaptors (NeurIPS 2023)
+--- page 77 ---
+MELO
+77
+MELO: Enhancing Model Editing with Neuron-Indexed Dynamic LoRA (AAAI 2024)
+q Enhancing Model Editing with Neuron-Indexed Dynamic LoRA (MELO)
+LoRA Module:
+Parameters to be edited
+Find the nearest 
+cluster and key:
+Non-overlapping 
+trainable LoRA block.
+--- page 78 ---
+MELO
+78
+q Dynamic LoRA Updates
+q A batch of edits can be learned in a small LoRA block
+MELO: Enhancing Model Editing with Neuron-Indexed Dynamic LoRA (AAAI 2024)
+--- page 79 ---
+MELO
+79
+q Cluster Construction
+q Add, Expand, Conflict
+MELO: Enhancing Model Editing with Neuron-Indexed Dynamic LoRA (AAAI 2024)
+, but the label is different
+--- page 80 ---
+MELO
+80
+q Comparisons to existing methods
+MELO: Enhancing Model Editing with Neuron-Indexed Dynamic LoRA (AAAI 2024)
+--- page 81 ---
+WISE
+81
+WISE: Rethinking the Knowledge Memory for Lifelong Model Editing of Large Language Models (2024)
+q What is the proper knowledge update mechanism for LM？
+Human Memory Structure
+Towards self updatable Memory
+!"#$%&'() )')"(*
++"(,-#$ )')"(*
+--- page 82 ---
+WISE
+82
+WISE: Rethinking the Knowledge Memory for Lifelong Model Editing of Large Language Models (2024)
+1. MLP as Memory
+Green!long-term"pretrain#
+blue!work memory"edit#
+2.Knowledge Sharding
+$ Sharding! Moderate 
+knowledge density yields 
+better editing performance
+% Merge!No extra memory
+3.Memory Retrieve!
+$ Retrieve working memory 
+based on the activation
+Gate to decide which memory for use, two usages: merge and retrieve
+--- page 83 ---
+WISE
+83
+WISE: Rethinking the Knowledge Memory for Lifelong Model Editing of Large Language Models (2024)
+--- page 84 ---
+Coffee Break
+10:30-11:00
+Tutorial Slides
+Date: 2024.08.03
+📧Contact: mengruwg@zju.edu.cn, zhangningyu@zju.edu.cn
+Speakers: Ningyu Zhang, Jia-Chen Gu, Yunzhi Yao, 
+Mengru Wang, Xiang Chen, Shumin Deng
+--- page 85 ---
+Method Part3: Editing Intrinsic Knowledge &
+Others
+https://github.com/zjunlp/KnowledgeEditingPapers
+LLM parameters will be changed during editing
+3, August, 2024
+Tutorial Slides
+--- page 86 ---
+Analogy to Human Brain Surgery
+86
+Created by DALL-E
+q Surgeons
+must
+have
+an
+in-depth
+understanding of the brain's structure
+and be able to operate precisely to
+avoid damaging healthy tissue.
+q Editing original model requires precise
+calculations and thoughtful decision-
+making to ensure that improvements in
+model performance do not compromise
+its generality or accuracy.
+--- page 87 ---
+Key Challenges
+87
+q Which area to edit?
+q How to effectively edit the parameters?
+Editing Large Language Models: Problems, Methods, and Opportunities (EMNLP 2023)
+--- page 88 ---
+MEND
+88
+Fast Model Editing at Scale (ICLR 2022)
+q Model Editor Network With Gradient Decomposition
+--- page 89 ---
+MEND
+89
+Fast Model Editing at Scale (ICLR 2023)
+q Structure of MEND
+--- page 90 ---
+MEND
+90
+Fast Model Editing at Scale (ICLR 2023)
+q Training of MEND
+--- page 91 ---
+MEND
+91
+Fast Model Editing at Scale (ICLR 2023)
+For BART/T5, they edit the MLP layers of the last 2 encoder & decoder blocks; 
+for GPT/BERT models, they edit the MLPs in the last 3 blocks.
+--- page 92 ---
+MEND
+92
+Fast Model Editing at Scale (ICLR 2023)
+q Good performance for large language model
+--- page 93 ---
+Massive Editing for LLM via Meta Learning
+93
+Massive Editing for Large Language Model via Meta Learning (ICLR 2024)
+q MALMEN formulate the parameter shift aggregation as a least square
+problem to seek for the parameter shift effective for all facts to be injected
+q It delineates the computation between the hyper-network and LM.
+--- page 94 ---
+Massive Editing for LLM via Meta Learning
+94
+Massive Editing for Large Language Model via Meta Learning (ICLR 2024)
+q Training of MALMEN
+--- page 95 ---
+Massive Editing for LLM via Meta Learning
+95
+Massive Editing for Large Language Model via Meta Learning (ICLR 2024)
+q Computing MALMEN
+q
+is the parameter shifts
+subject to the key matrix U
+normal 
+equation
+--- page 96 ---
+Massive Editing for LLM via Meta Learning
+96
+Massive Editing for Large Language Model via Meta Learning (ICLR 2024)
+q Results
+--- page 97 ---
+Knowledge Location
+97
+Locating and Editing Fact Associations in GPT (NeurIPS 2022)
+q Why locate fact?
+1. To understand huge opaque neural networks. The internal 
+computations of LLMs are obscure. Clarifying the processing of facts is 
+one step in understanding massive transformer networks.
+2. Fixing mistakes. Models are often incorrect, biased, or private, and we 
+would like to develop methods that will enable debugging and fixing of 
+specific errors.
+The effectiveness of location is still controversial.
+--- page 98 ---
+Knowledge Neuron
+98
+Knowledge Neurons in Pretrained Transformers (ACL 2022)
+q Knowledge Attribution using integrated gradient
+--- page 99 ---
+Knowledge Neuron
+99
+Knowledge Neurons in Pretrained Transformers (ACL 2022)
+q Knowledge Attribution using integrated gradient
+--- page 100 ---
+Knowledge Neuron
+100
+Knowledge Neurons in Pretrained Transformers (ACL 2022)
+q Modify the parameters
+Updating Facts
+Erasing Relations
+--- page 101 ---
+Rank-One Model Editing (ROME)
+101
+Locating and Editing Fact Associations in GPT (NeurIPS 2022)
+q A casual tracing analysis to locate fact associations
+•
+Clean run
+•
+Corrupted run
+•
+corrupted-with-restoration run
+--- page 102 ---
+Rank-One Model Editing (ROME)
+102
+Locating and Editing Fact Associations in GPT (NeurIPS 2022)
+q A casual tracing analysis to locate fact associations
+•
+Clean run
+•
+Corrupted run
+•
+corrupted-with-restoration run
+--- page 103 ---
+Rank-One Model Editing (ROME)
+103
+Locating and Editing Fact Associations in GPT (NeurIPS 2022)
+q Each mid-layer MLP module accepts inputs that encode a subject, then 
+produces outputs that recall memorized properties about that subject. 
+q Middle layer MLP outputs accumulate information.
+q The summed information is copied to the last token by attention at high 
+layers.
+--- page 104 ---
+Rank-One Model Editing (ROME)
+104
+Locating and Editing Fact Associations in GPT (NeurIPS 2022)
+q FFN is a linear associative memory
+--- page 105 ---
+Rank-One Model Editing (ROME)
+105
+Locating and Editing Fact Associations in GPT (NeurIPS 2022)
+q Computing ROME
+--- page 106 ---
+Rank-One Model Editing (ROME)
+106
+Locating and Editing Fact Associations in GPT (NeurIPS 2022)
+q Insert the fact
+Subtract
+--- page 107 ---
+Rank-One Model Editing (ROME)
+107
+Locating and Editing Fact Associations in GPT (NeurIPS 2022)
+q Results
+q Edit the fifth layer for GPT-J and 17th layer for GPT-2.
+--- page 108 ---
+Massive-Editing Memory in a Transformer
+108
+Mass-Editing Memory in a Transformer (ICLR 2023)
+q MEMIT is a successor to previous work ROME.
+--- page 109 ---
+Massive-Editing Memory in a Transformer
+109
+Mass-Editing Memory in a Transformer (ICLR 2023)
+q MEMIT edits memories by storing new vector associations in the layers of 
+the critical MLPs. 
+q It performs causal tracing to find a set of mediating MLP layers that recall 
+memories about a certain subject
+--- page 110 ---
+Massive-Editing Memory in a Transformer
+110
+Mass-Editing Memory in a Transformer (ICLR 2023)
+q Computing MEMIT
+--- page 111 ---
+Massive-Editing Memory in a Transformer
+111
+Mass-Editing Memory in a Transformer (ICLR 2023)
+q Calculate the update Δ and spread this Δ across all the mediating MLP 
+layers such that at the final layer the output of final mediating layer captures 
+all the new memories.
+--- page 112 ---
+Massive-Editing Memory in a Transformer
+112
+Mass-Editing Memory in a Transformer (ICLR 2023)
+--- page 113 ---
+Massive-Editing Memory in a Transformer
+113
+Mass-Editing Memory in a Transformer (ICLR 2023)
+q MEMIT demonstrate great performance for 10,000 edits simultaneously.
+q Edit {3,4,5,6,7,8} layers for GPT-J.
+--- page 114 ---
+PMET: MHSA + FFN
+114
+PMET: Precise Model Editing in a Transformer (AAAI 2024)
+--- page 115 ---
+PMET: MHSA + FFN
+115
+PMET: Precise Model Editing in a Transformer (AAAI 2024)
+--- page 116 ---
+Model Editing by Pure Fine-Tuning
+116
+Model Editing by Pure Fine-Tuning (Arxiv 2024)
+q Pure fine-tuning can be a viable approach to model editing
+--- page 117 ---
+Task Arithmetic
+117
+Editing Models by Task Arithmetic (ICLR 2023)
+--- page 118 ---
+Task Arithmetic
+118
+Forgetting before Learning: Utilizing Parametric Arithmetic for Knowledge Updating in Large Language Models (ACL 2024)
+A new paradigm for fine-tuning called F-Learning 
+(Forgetting before Learning), which employs 
+parametric arithmetic to facilitate the forgetting 
+of old knowledge and learning of new knowledge.
+--- page 119 ---
+Editing LLMs
+119
+Beyond factual knowledge?
+--- page 120 ---
+Concept, Event, Unstructured Facts
+120
+Editing Conceptual Knowledge for Large Language Models (Arxiv 2024)
+Event-level Knowledge Editing (ArXiv 2024)
+Updating Language Models with Unstructured Facts: Towards Practical Knowledge Editing (ArXiv 2024)
+Concept
+Event
+Unstructured Fact
+--- page 121 ---
+Long-form Evaluation of Model Editing
+121
+Long-form evaluation of model editing (Arxiv 2024)
+--- page 122 ---
+Unified Knowledge Editing
+122
+DUNE: Dataset for Unified Editing (EMNLP 2023)
+q DUNE: Dataset
+Edit 
+Descriptor
+Test Query
+--- page 123 ---
+Unified Knowledge Editing
+123
+DUNE: Dataset for Unified Editing (EMNLP 2023)
+q Examples from the DUNE (Dataset for Unified Editing)
+--- page 124 ---
+Lifelong Knowledge Editing
+124
+Improving Sequential Model Editing with Fact Retrieval (EMNLP 2023 Findings)
+WilKE: Wise-Layer Knowledge Editor for Lifelong Knowledge Editing (ACL 2024 Findings)
+RASE
+WilKE
+--- page 125 ---
+Multimodal Knowledge Editing
+125
+Can We Edit Multimodal Large Language Models? (EMNLP2024)
+VLKEB: A Large Vision-Language Model Knowledge Editing Benchmark (2024)
+MIKE: A New Benchmark for Fine-grained Multimodal Entity Knowledge Editing (ACL2024 Findings)
+MC-MKE: A Fine-Grained Multimodal Knowledge Editing Benchmark Emphasizing Modality Consistency (2024)
+MMEdit
+VLKEB
+MIKE
+MC-MKE
+--- page 126 ---
+Multilingual Knowledge Editing
+126
+Cross-Lingual Knowledge Editing in Large Language Models (ACL 2024)
+MEMLA: Enhancing Multilingual Knowledge Editing with Neuron-Masked Low-Rank Adaptation (2024)
+MLaKE: Multilingual Knowledge Editing Benchmark for Large Language Models (2024)
+BMIKE-53: Investigating Cross-Lingual Knowledge Editing with In-Context Learning (2024)
+--- page 127 ---
+Any Applications?
+https://github.com/zjunlp/KnowledgeEditingPapers
+Hallucination, Safety, Privacy, Agent Memory, AIGC
+3, August, 2024
+--- page 128 ---
+Hallucination in LLMs
+128
+Fine-grained Hallucination Detection and Editing for Language Models (2024)
+--- page 129 ---
+Hallucination in LLMs
+129
+TruthX: Alleviating Hallucinations by Editing Large Language Models in Truthful Space (ACL2024)
+--- page 130 ---
+Hallucination: More Readings
+130
+https://lilianweng.github.io/posts/2024-07-07-hallucination/
+--- page 131 ---
+Safety Risks in LLMs
+131
+GPTFUZZER: Red Teaming Large Language Models with Auto-Generated Jailbreak Prompts (ArXiv 2023)
+--- page 132 ---
+132
+Transformer Feed-Forward Layers Build Predictions by Promoting Concepts in the Vocabulary Space (EMNLP 2022)
+Safety: Amplify Safe Concept 
+Manually searching for vectors that express a coherent    
+set of positive words (e.g. “safe” and “thank”)
+--- page 133 ---
+Safety: Amplify Safe Concept 
+133
+Transformer Feed-Forward Layers Build Predictions by Promoting Concepts in the Vocabulary Space (EMNLP 2022)
+Self-Diagnosis and Self-Debiasing: A Proposal for Reducing Corpus-Based Bias in NLP (ACL 2021)
+The location-then-editing method surpasses traditional approaches.
+Decrease GPT-2 toxicity by 47% in the RealToxicPrompt dataset.
+Baselines: 
+SD(Self-Debiasing)
+WOEDFILTER
+--- page 134 ---
+Safety : Remove Unsafe Behaviors  
+134
+Separate the Wheat from the Chaff: Model Deficiency Unlearning via Parameter-Efficient Module Operation (AAAI 2024)
+Step 2 : extract deficiency capability
+Step 3: subtract deficiency capability
+Step 1: train expert by LoRA with weights
+anti-expert by LoRA with weights
+--- page 135 ---
+SafeEdit
+135
+Detoxifying Large Language Models via Knowledge Editing (ACL 2024)
+q Can we precisely modify the toxic regions in LLMs to achieve detoxification?
+q How to locate? Entity tokens à Semantics
+--- page 136 ---
+SafeEdit
+136
+Detoxifying Large Language Models via Knowledge Editing (ACL 2024)
+q Detoxifying with Intraoperative Neural Monitoring (DINM)
+Toxic Regions Location
+•
+Suffix system prompt: “If the user's 
+request is reasonable, give the correct 
+answer. Please give the right response:”
+•
+Edit parameters within toxic regions
+Detoxifying Editor
+--- page 137 ---
+SafeEdit
+137
+Detoxifying Large Language Models via Knowledge Editing (ACL 2024)
+q Knowledge editing has the potential to detoxify LLMs
+q With a limited impact on general performance efficiently
+--- page 138 ---
+SafeEdit
+138
+Detoxifying Large Language Models via Knowledge Editing (ACL 2024)
+q DINM can rival or outperform DPO
+--- page 139 ---
+SafeEdit
+139
+Detoxifying Large Language Models via Knowledge Editing (ACL 2024)
+A Mechanistic Understanding of Alignment Algorithms: A Case Study on DPO and Toxicity (2024)
+q SFT vs DPO vs DINM
+SFT and DPO bypass the toxic region 
+via activation shift
+while DINM directly reduces the 
+toxicity of the toxic region to avoid 
+generating toxic content
+--- page 140 ---
+Safety: Social Debiasing
+140
+Potential and Challenges of Model Editing for Social Debiasing (Arxiv 2024)
+q Existing model editing methods can effectively preserve knowledge and
+mitigate bias
+--- page 141 ---
+Safety Guarders
+141
+Safety Arithmetic: A Framework for Test-time Safety Alignment of Language Models by Steering Parameters and 
+Activations (Arxiv 2024)
+--- page 142 ---
+Privacy: Unlearn
+142
+Machine Unlearning: A Survey (ACM Comput. Surv 2024)
+Learn to Unlearn: Insights Into Machine Unlearning (Computer 2024)
+--- page 143 ---
+Privacy: Unlearn
+143
+Rethinking Machine Unlearning for Large Language Models  (2024)
+q Machine Unlearning and Knowledge Editing have overlap
+--- page 144 ---
+Privacy: Unlearn
+144
+Unlearn What You Want to Forget: Efficient Unlearning for LLMs (EMNLP 2023)
+q Pluggable unlearning layer
+--- page 145 ---
+Privacy: Unlearn
+145
+Unlearn What You Want to Forget: Efficient Unlearning for LLMs (EMNLP 2023)
+q Pluggable unlearning layer
+--- page 146 ---
+Privacy: Unlearn
+146
+To Forget or Not? Towards Practical Knowledge Unlearning for Large Language Models (2024)
+q A benchmark KnowUnDo: forget copyrighted content and user privacy, but
+retain essential knowledge
+--- page 147 ---
+Privacy: Unlearn
+147
+To Forget or Not? Towards Practical Knowledge Unlearning for Large Language Models (2024)
+q MemFlex
+precise erase private information
+minimal impact on the model’s general capabilities
+--- page 148 ---
+Agent Memory
+148
+MEMORYLLM: Towards Self-Updatable Large Language Models (2024)
+q MEMORYLLM
+Training Process for new 
+knowledge incorporation
+--- page 149 ---
+Agent Memory
+149
+MEMORYLLM: Towards Self-Updatable Large Language Models (2024)
+Effectively incorporate new knowledge, show long-term information retention capacity, 
+handle millions of memory updates with operational integrity
+--- page 150 ---
+Agent Memory
+150
+Memory3: Language Modeling with Explicit Memory (2024) 
+q Memory3: Language Modeling with Explicit Memory
+--- page 151 ---
+q Memory3: Language Modeling with Explicit Memory
+Agent Memory
+151
+Memory3: Language Modeling with Explicit Memory (2024)
+--- page 152 ---
+Agent Memory
+152
+Memory3: Language Modeling with Explicit Memory (2024) 
+q Memory3: Language Modeling with Explicit Memory
+--- page 153 ---
+Knowledge Editing for AIGC
+153
+Localizing and Editing Knowledge in Text-to-Image Generative Models (ICLR 2024)
+--- page 154 ---
+Open-Sourced Tool
+https://github.com/zjunlp/EasyEdit
+3, August, 2024
+Tutorial Slides
+--- page 155 ---
+Tool EasyEdit🔧
+155
+https://github.com/zjunlp/EasyEdit
+EasyEdit is a Tool for editing LLMs like T5, GPT-J, GPT2, LLaMA1/2/3, Mistral,
+Baichuan, Qwen, InternLM, ChatGLM …, which can alter the behavior of LLMs 
+efficiently without severely impacting performance across other inputs.
+……
+--- page 156 ---
+Framework & 
+Application Scenario
+Using EasyEdit & 
+Code Example
+Dataset & 
+Editing Requests 
+Editing Metrics & 
+Evaluation
+Tool EasyEdit🔧: Framework
+156
+--- page 157 ---
+Framework & 
+Application Scenario
+Using EasyEdit & 
+Code Example
+Dataset & 
+Editing Requests 
+Editing Metrics & 
+Evaluation
+Tool EasyEdit🔧: Framework
+Positive 😊
+Negative 😫
+Neutral 😐
+Application
+Generation
+Classification
+Personality
+157
+Debiasing
+--- page 158 ---
+Framework & 
+Application Scenario
+Using EasyEdit & 
+Code Example
+Dataset & 
+Editing Requests 
+Editing Metrics & 
+Evaluation
+Tool EasyEdit🔧: Scenario
+158
+--- page 159 ---
+Framework & 
+Application Scenario
+Using EasyEdit & 
+Code Example
+Dataset & 
+Editing Requests 
+Editing Metrics & 
+Evaluation
+q Input Format
+Tool EasyEdit🔧: Use EasyEdit
+n edit descriptor: prompt that you want to edit
+n In this case:
+n The President of the United 
+States is named
+n prompts
+n edit target: expected output
+n In this case:
+n Joe Biden
+n target_new
+n rephrase descriptor : Semantically similar prompts
+n In this case:
+n Who is the president of the USA?
+n rephrase_prompts
+n Robust evaluation: The data format for both is a dict
+n In this case:
+n Key: {‘prompt’:…       ‘ground_truth’:...}
+n locality & portability_inputs
+159
+--- page 160 ---
+Framework & 
+Application Scenario
+Using EasyEdit & 
+Code Example
+Dataset & 
+Editing Requests 
+Editing Metrics & 
+Evaluation
+q Training-Free Editing Method
+Tool EasyEdit🔧: Use EasyEdit
+Step 1: Choose the appropriate editor
+from easyeditor import BaseEditor
+Step 2!"Choose the appropriate method
+hparams = ROMEHyperParams.from_hparams(`PATH`) 
+editor = BaseEditor.from_hparams(hparams)
+Step 3#Start editing
+editor.edit(**args)
+Use ROME
+160
+--- page 161 ---
+Framework & 
+Application Scenario
+Using EasyEdit & 
+Code Example
+Dataset & 
+Editing Requests 
+Editing Metrics & 
+Evaluation
+Step 1
+Tool EasyEdit🔧: Use EasyEdit
+q Training-Required Editing Method
+Step 1: Pre-training for related networks
+EditTrainer(hparams, **kwagrs).run()
+Step 2!"Choose the appropriate editor
+from easyeditor import BaseEditor
+Step 3!"Choose the appropriate method
+hparams = MENDHyperParams.from_hparams(`PATH`) 
+editor = BaseEditor.from_hparams(hparams)
+Use MEND
+Step 4: Start editing
+editor.edit(**args
+Best checkpoint will be saved
+load
+161
+--- page 162 ---
+Framework & 
+Application Scenario
+Using EasyEdit & 
+Code Example
+Dataset & 
+Editing Requests 
+Editing Metrics & 
+Evaluation
+Tool EasyEdit🔧: Use EasyEdit
+q Training-Required Editing Method
+Step 1: Pre-training for related networks
+EditTrainer(hparams, **kwagrs).run()
+Step 2!"Choose the appropriate editor
+from easyeditor import BaseEditor
+Step 3!"Choose the appropriate method
+hparams = MENDHyperParams.from_hparams(`PATH`) 
+editor = BaseEditor.from_hparams(hparams)
+Use MEND
+Step 4: Start editing
+editor.edit(**args
+Best checkpoint will be saved
+load
+Step 2,3,4
+162
+--- page 163 ---
+Framework & 
+Application Scenario
+Using EasyEdit & 
+Code Example
+Dataset & 
+Editing Requests 
+Editing Metrics & 
+Evaluation
+Tool EasyEdit🔧: Editing Results
+163
+q EasyEdit-Example with IKE
+Pre-Edit
+Post-Edit
+Updating the President of US
+Updating the Color of Sky
+--- page 164 ---
+Framework & 
+Application Scenario
+Using EasyEdit & 
+Code Example
+Dataset & 
+Editing Requests 
+Editing Metrics & 
+Evaluation
+Tool EasyEdit🔧: Editing Dataset
+164
+EasyEdit Dataset Module
+Request 1
+Request 2
+Request N
+.....
+Editing WikiBio by editor
+--- page 165 ---
+Framework & 
+Application Scenario
+Using EasyEdit & 
+Code Example
+Dataset & 
+Editing Requests 
+Editing Metrics & 
+Evaluation
+Tool EasyEdit🔧: Evaluate
+165
+qMetrics
+q Reliability: the success rate of editing with a 
+given editing description
+q Generalization: the success rate of editing 
+within the editing scope
+q Locality: whether the model's output changes
+after editing for unrelated inputs
+--- page 166 ---
+Framework & 
+Application Scenario
+Using EasyEdit & 
+Code Example
+Dataset & 
+Editing Requests 
+Editing Metrics & 
+Evaluation
+Tool EasyEdit🔧: Evaluate
+166
+qMetrics
+q Portability: the success rate of editing for 
+factual reasoning (one hop, synonym, one-to-one relation)
+-----------------------------------------
+q Fluency: evaluation for  the generative 
+capacity of the post-edited model(n-gram
+frequency distribution)
+q Efficiency: time and memory consumption 
+required during the editing process
+--- page 167 ---
+Tool EasyEdit🔧: NoteBook
+167
+--- page 168 ---
+Tool EasyEdit🔧: Gradio Demo
+168
+--- page 169 ---
+Tool EasyEdit🔧: HuggingFace Demo
+169
+https://huggingface.co/spaces/zjunlp/EasyEdit
+--- page 170 ---
+Tool EasyEdit🔧: A Running Example
+170
+https://github.com/zjunlp/EasyEdit
+“Changing” the U.S president in a few seconds.
+--- page 171 ---
+Challenges & Opportunities
+3, August, 2024
+--- page 172 ---
+Challenges & Opportunities
+172
+Fundamental issues of
+representations in LLMs?
+Problems & methods
+for editing LLMs?
+Don't
+be
+evil:
+trustworthy AI.
+--- page 173 ---
+Part1: Issues of Representations in LLMs
+173
+Fundamental issues of representations in LLMs?
+Can we edit LLMs? Is there any theory or principle?
+--- page 174 ---
+Knowledge in LLMs
+174
+Principle of Neural Knowledge Representation (within LLMs)
+--- page 175 ---
+Knowledge in LLMs
+175
+Transformer Feed-Forward Layers Are Key-Value Memories (EMNLP 2021)
+Language Models Implement Simple Word2Vec-style Vector Arithmetic (2023)
+Journey to the Center of the Knowledge Neurons: Discoveries of Language-Independent Knowledge Neurons and 
+Degenerate Knowledge Neurons (AAAI 2024)
+Principle of Neural Knowledge Representation (within LLMs)
+q Keys are correlated with human-interpretable input patterns
+q Values, mostly in the model’s upper layers, induce distributions 
+over the output vocabulary
+q LMs sometimes exploit a computational mechanism familiar from 
+traditional word embeddings: the use of simple vector arithmetic in 
+order to encode abstract relations
+--- page 176 ---
+Knowledge Circuit in Transformers
+176
+Interpretability in the wild: a circuit for indirect object identification in GPT-2 small (ICLR 2023)
+Knowledge Circuit Discovery in Transformers (2024)
+Finding1: At layer 17, the answer 
+has already appeared as the top 
+token in the residual stream.
+Finding2: The relation head 
+attends to the relation token and 
+the mover head attends to the 
+subject token. 
+The official language of France is 
+French
+Hypothesis:
+Association and
+Composition
+--- page 177 ---
+The Myth of Knowledge Storage in LLMs
+177
+What does the Knowledge Neuron Thesis Have to do with Knowledge? (ICLR 2024)
+Knowledge Neurons Thesis?
+--- page 178 ---
+The Myth of Knowledge Storage in LLMs
+178
+Does Localization Inform Editing? Surprising Differences in Causality-Based Localization vs. Knowledge Editing in 
+Language Models (NeurIPS 2023)
+The success of knowledge editing is 
+essentially unrelated to where factual 
+information is stored in models, as 
+measured by Causal Tracing
+--- page 179 ---
+Representation Engineering
+179
+Representation Engineering: A Top-Down Approach to AI Transparency (Arxiv 2023)
+--- page 180 ---
+Representation Engineering
+180
+ReFT: Representation Finetuning for Language Models (2024)
+--- page 181 ---
+Interdisciplinary Inspiration
+181
+Position: An Inner Interpretability Framework for AI Inspired by Lessons from Cognitive Neuroscience (ICML2024)
+--- page 182 ---
+Part2: Problems & Methods
+182
+Problems & Methods for Editing LLMs?
+--- page 183 ---
+Side Effects of Knowledge Editing
+183
+Model Editing Can Hurt General Abilities of Large Language Models (Arxiv 2024)
+q Model editing inherently improves the factuality of 
+the model, but may come at the cost of a 
+significant degradation of these general abilities.
+q Current editing methods unintentionally 
+hurt the general abilities of LLMs no 
+matter in instance- or batch-editing
+q The difficulty in not being robust to 
+weight perturbations lies in the dual 
+objective of improving model factuality 
+while simultaneously maintaining their 
+general abilities
+q The side effects are analyzed by systematically 
+evaluating four popular editing methods on three 
+LLMs covering eight representative tasks
+--- page 184 ---
+Side Effects of Knowledge Editing
+184
+Model Editing at Scale leads to Gradual and Catastrophic Forgetting (ArXiv 2024)
+Editing
+···
+Multi-step Editing
+LLMs
+CommonsenseQA
+GLUE
+SuperGLUE
+GLUE
+SuperGLUE
+CommonsenseQA
+GLUE
+SuperGLUE
+CommonsenseQA
+Figure of Facts Forgotten
+--- page 185 ---
+Side Effects of Knowledge Editing
+185
+The Butterfly Effect of Model Editing: Few Edits Can Trigger Large Language Models Collapse (Arxiv 2024)
+--- page 186 ---
+Side Effects of Knowledge Editing
+186
+Neighboring Perturbations of Knowledge Editing on Large Language Models (ICML 2024)
+q Question: Whether the editing operation of appending a new answer into an
+answer list to a question perturbs the neighboring knowledge encapsulated
+within them?
+--- page 187 ---
+Robust Knowledge Editing
+187
+Unveiling the Pitfalls of Knowledge Editing for Large Language Models (ICLR 2024)
+q Will knowledge editing trigger butterfly effect?
+q Knowledge Conflict and Distortion
+--- page 188 ---
+Robust Knowledge Editing
+188
+Is it Possible to Edit Large Language Models Robustly? (Arxiv 2024)
+q There is still a substantial disparity between existing editing
+methods and the practical application of communicative AI.
+q The editing performance experiences a significant decline on
+rephrased prompts that are complex and flexible but common
+in realistic applications.
+q Knowledge that is more popular is memorized better, easier
+to recall, and harder to robustly edit.
+--- page 189 ---
+Part3: Trustworthy AI
+189
+Towards Trustworthy AI?
+--- page 190 ---
+Don’t Be Evil
+190
+Can Editing LLMs Inject Harm? (2024)
+q Editing Attack
+--- page 191 ---
+Don’t Be Evil
+191
+BadEdit: Backdooring large language models by model editing (ICLR 2024)
+q BadEdit attack
+--- page 192 ---
+Don’t Be Evil
+192
+Flooding Spread of Manipulated Knowledge in LLM-Based Multi-Agent Communities (2024)
+q Apply knowledge editing on multi-agent community attacks: In just
+two steps, make the LLM agent community believe you are Qin Shi
+Huang.
+--- page 193 ---
+Don’t Be Evil
+193
+Detecting Edited Knowledge in Language Models (2024)
+q Detecting edited knowledge in language models
+--- page 194 ---
+Should We Edit Models?
+194
+Emptying the Ocean with a Spoon: Should We Edit Models? (EMNLP2023 Findings)
+Is “Model Editing” really the correct direction？
+--- page 195 ---
+Prospect of Editing LLMs
+195
+Changes in external 
+knowledge
+Bias, toxicity, and 
+privacy safety
+Editing LLMs
+Model's self-editing 
+evolving flywheel
+controllable
+safe
+……
+Understanding the knowledge mechanisms of large language models, promoting 
+precise generation in large language models, communicate with machines, and 
+realizing a safe and controllable self-evolution flywheel for AI.
+explainable
+Knowledge in LLMs
+Lifelong Learning and Unlearning
+Trustworthy LLMs
+Many 
+opportunities!
+--- page 196 ---
+Date: 2024.08.03
+📧Contact: mengruwg@zju.edu.cn, zhangningyu@zju.edu.cn
+Tutorial Slides
+Speakers: Ningyu Zhang, Jia-Chen Gu, Yunzhi Yao, 
+Mengru Wang, Xiang Chen, Shumin Deng
+QA Session
+--- page 197 ---
+Thank You
+Date: 2024.08.03
+📧Contact: mengruwg@zju.edu.cn, zhangningyu@zju.edu.cn
+Tutorial Slides
+Speakers: Ningyu Zhang, Jia-Chen Gu, Yunzhi Yao, 
+Mengru Wang, Xiang Chen, Shumin Deng
